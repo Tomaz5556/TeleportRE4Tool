@@ -30,6 +30,10 @@ namespace Tptre4
         private readonly Button btnScan;
         private readonly Label lblStatus;
 
+        private byte[] _origFF4;
+        private byte[] _origFF32;
+        private byte[] _origTeleport;
+
         private static readonly List<Option> Options =
         [
             new("r101 >> r100", "D8 85 BC 47 64 99 D3 C5 36 61 05 C6 86 EF 64 BF 01 00"),
@@ -549,13 +553,20 @@ namespace Tptre4
 
             if (!TryGetGameProcessId(out int pid))
                 return;
-            IntPtr hProc = OpenProcess(PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_INFORMATION, false, pid);
+            IntPtr hProc = OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_INFORMATION, false, pid);
             if (hProc == IntPtr.Zero)
             {
                 lblStatus.Text = "Erro ao abrir. Abra a ferramenta no modo administrador!";
                 return;
             }
-            // Grupos de valores FF para serem injetados em todos os cenários
+            // Backup dos valores originais do AEV para serem restaurados quando o teleport for cancelado
+            _origFF4 = new byte[4];
+            _origFF32 = new byte[32];
+            _origTeleport = new byte[opt.Values.Length];
+            ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), _origFF4, 4, out _);
+            ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), _origFF32, 32, out _);
+            ReadProcessMemory(hProc, addr, _origTeleport, opt.Values.Length, out _);
+            // Valores FF para serem injetados no AEV dos cenários
             byte[] ff4 = new byte[4]; for (int i = 0; i < 4; i++) ff4[i] = 0xFF;
             byte[] ff32 = new byte[32]; for (int i = 0; i < 32; i++) ff32[i] = 0xFF;
             bool ok1 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), ff4, ff4.Length, out _);
@@ -588,13 +599,13 @@ namespace Tptre4
                 lblStatus.Text = "Erro ao abrir. Abra a ferramenta no modo administrador!";
                 return;
             }
-            // Cancelar o teleport e escrever zeros onde foi cancelado
-            byte[] zero4 = new byte[4];
-            byte[] zero32 = new byte[32];
-            byte[] zero18 = new byte[18];
-            bool ok1 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), zero4, zero4.Length, out _);
-            bool ok2 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), zero32, zero32.Length, out _);
-            bool ok3 = WriteProcessMemory(hProc, addr, zero18, zero18.Length, out _);
+            // Cancelar o teleport e restaurar os valores originais do AEV do cenário
+            byte[] restore4 = _origFF4 ?? (new byte[4]);
+            byte[] restore32 = _origFF32 ?? (new byte[32]);
+            byte[] restore18 = _origTeleport ?? (new byte[18]);
+            bool ok1 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), restore4, restore4.Length, out _);
+            bool ok2 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), restore32, restore32.Length, out _);
+            bool ok3 = WriteProcessMemory(hProc, addr, restore18, restore18.Length, out _);
             CloseHandle(hProc);
             if (ok1 && ok2 && ok3)
                 lblStatus.Text = "Teleport cancelado!";
