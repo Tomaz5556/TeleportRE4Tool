@@ -19,6 +19,7 @@ namespace Tptre4
 
     public partial class MainForm : Form
     {
+        private const int OffOne = -91;
         private const int OffFF4 = -88;
         private const int OffFF32 = -76;
 
@@ -30,6 +31,7 @@ namespace Tptre4
         private readonly Button btnScan;
         private readonly Label lblStatus;
 
+        private byte[] _origOne;
         private byte[] _origFF4;
         private byte[] _origFF32;
         private byte[] _origTeleport;
@@ -239,8 +241,8 @@ namespace Tptre4
             new("r316 >> r317", "62 45 00 C6 04 60 9F C5 D0 F7 26 43 70 21 90 BE 03 17"),
             new("r318 >> r317", "63 11 EC 46 00 00 C6 3B 3F 30 08 C7 DC 31 DD BF 03 17"),
             new("r317 >> r318", "54 20 C6 C6 00 AC 49 BF CB CE 6D 45 18 C5 B6 3F 03 18"),
-            new("r31a >> r318", "46 D4 DA 40 44 4E 82 C4 45 81 8B 2D BF CE 86 BE 03 18"),
-            new("r318 >> r31a", "45 9D 7E 3E 3B BC 00 00 C1 7F 61 51 3F 9E 98 08 03 1A"),
+            new("r31a >> r318", "00 94 D9 46 00 80 4E 44 00 E0 88 45 00 00 BD BF 03 18"),
+            new("r318 >> r31a", "00 D0 40 45 00 00 00 00 00 00 C8 C2 00 00 AC 3F 03 1A"),
             new("r31b >> r31a", "58 5E 46 47 07 38 47 C5 27 44 27 42 1A 47 EB BF 03 1A"),
             new("r31a >> r31b", "83 07 A0 C7 25 C0 5A 45 E3 A6 87 C6 34 B2 8A 3F 03 1B"),
             new("r31d >> r31b", "E9 46 B1 47 0A DD EA 45 4D 8A B8 C5 C0 EE 36 C0 03 1B"),
@@ -560,20 +562,24 @@ namespace Tptre4
                 return;
             }
             // Backup dos valores originais do AEV para serem restaurados quando o teleport for cancelado
+            _origOne = new byte[2];
             _origFF4 = new byte[4];
             _origFF32 = new byte[32];
             _origTeleport = new byte[opt.Values.Length];
+            ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne), _origOne, 2, out _);
             ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), _origFF4, 4, out _);
             ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), _origFF32, 32, out _);
             ReadProcessMemory(hProc, addr, _origTeleport, opt.Values.Length, out _);
-            // Valores FF para serem injetados no AEV dos cenários
+            // Valores para serem injetados no AEV dos cenários
+            byte[] ffone = new byte[2]; for (int i = 0; i < 2; i++) ffone[i] = 0x01;
             byte[] ff4 = new byte[4]; for (int i = 0; i < 4; i++) ff4[i] = 0xFF;
             byte[] ff32 = new byte[32]; for (int i = 0; i < 32; i++) ff32[i] = 0xFF;
+            bool ok0 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne), ffone, ffone.Length, out _);
             bool ok1 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), ff4, ff4.Length, out _);
             bool ok2 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), ff32, ff32.Length, out _);
             bool ok = WriteProcessMemory(hProc, addr, opt.Values, opt.Values.Length, out _);
             CloseHandle(hProc);
-            if (ok && ok1 && ok2)
+            if (ok && ok0 && ok1 && ok2)
                 lblStatus.Text = "Teleport para " + opt.Label;
             else
                 lblStatus.Text = "Injeção falhou!";
@@ -600,14 +606,16 @@ namespace Tptre4
                 return;
             }
             // Cancelar o teleport e restaurar os valores originais do AEV do cenário
+            byte[] restoreOne = _origOne ?? (new byte[2]);
             byte[] restore4 = _origFF4 ?? (new byte[4]);
             byte[] restore32 = _origFF32 ?? (new byte[32]);
             byte[] restore18 = _origTeleport ?? (new byte[18]);
+            bool ok0 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne), restoreOne, restoreOne.Length, out _);
             bool ok1 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), restore4, restore4.Length, out _);
             bool ok2 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), restore32, restore32.Length, out _);
             bool ok3 = WriteProcessMemory(hProc, addr, restore18, restore18.Length, out _);
             CloseHandle(hProc);
-            if (ok1 && ok2 && ok3)
+            if (ok0 && ok1 && ok2 && ok3)
                 lblStatus.Text = "Teleport cancelado!";
             else
                 lblStatus.Text = "Erro ao cancelar!";
