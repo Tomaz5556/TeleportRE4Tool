@@ -562,14 +562,17 @@ namespace Tptre4
                 return;
             }
             // Backup dos valores originais do AEV para serem restaurados quando o teleport for cancelado
-            _origOne = new byte[2];
-            _origFF4 = new byte[4];
-            _origFF32 = new byte[32];
-            _origTeleport = new byte[opt.Values.Length];
-            ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne), _origOne, 2, out _);
-            ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), _origFF4, 4, out _);
-            ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), _origFF32, 32, out _);
-            ReadProcessMemory(hProc, addr, _origTeleport, opt.Values.Length, out _);
+            if (_origOne == null)
+            {
+                _origOne = new byte[2];
+                _origFF4 = new byte[4];
+                _origFF32 = new byte[32];
+                _origTeleport = new byte[opt.Values.Length];
+                ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne), _origOne, 2, out _);
+                ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), _origFF4, 4, out _);
+                ReadProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), _origFF32, 32, out _);
+                ReadProcessMemory(hProc, addr, _origTeleport, opt.Values.Length, out _);
+            }
             // Valores para serem injetados no AEV dos cenários
             byte[] ffone = new byte[2]; for (int i = 0; i < 2; i++) ffone[i] = 0x01;
             byte[] ff4 = new byte[4]; for (int i = 0; i < 4; i++) ff4[i] = 0xFF;
@@ -616,9 +619,17 @@ namespace Tptre4
             bool ok3 = WriteProcessMemory(hProc, addr, restore18, restore18.Length, out _);
             CloseHandle(hProc);
             if (ok0 && ok1 && ok2 && ok3)
+            {
                 lblStatus.Text = "Teleport cancelado!";
+                _origOne = null;
+                _origFF4 = null;
+                _origFF32 = null;
+                _origTeleport = null;
+            }
             else
+            {
                 lblStatus.Text = "Erro ao cancelar!";
+            }
         }
 
         private void BtnScan_Click(object sender, EventArgs e)
