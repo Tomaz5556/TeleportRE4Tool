@@ -242,7 +242,9 @@ namespace Tptre4
             new("r318 >> r317", "63 11 EC 46 00 00 C6 3B 3F 30 08 C7 DC 31 DD BF 03 17"),
             new("r317 >> r318", "54 20 C6 C6 00 AC 49 BF CB CE 6D 45 18 C5 B6 3F 03 18"),
             new("r31a >> r318", "00 94 D9 46 00 80 4E 44 00 E0 88 45 00 00 BD BF 03 18"),
+            new("r31a >> r318 (Erro)", "46 D4 DA 40 44 4E 82 C4 45 81 8B 2D BF CE 86 BE 03 18"),
             new("r318 >> r31a", "00 D0 40 45 00 00 00 00 00 00 C8 C2 00 00 AC 3F 03 1A"),
+            new("r318 >> r31a (Erro)", "45 9D 7E 3E 3B BC 00 00 C1 7F 61 51 3F 9E 98 08 03 1A"),
             new("r31b >> r31a", "58 5E 46 47 07 38 47 C5 27 44 27 42 1A 47 EB BF 03 1A"),
             new("r31a >> r31b", "83 07 A0 C7 25 C0 5A 45 E3 A6 87 C6 34 B2 8A 3F 03 1B"),
             new("r31d >> r31b", "E9 46 B1 47 0A DD EA 45 4D 8A B8 C5 C0 EE 36 C0 03 1B"),
@@ -268,6 +270,7 @@ namespace Tptre4
             new("r329 >> r330 (Em cima)", "32 0D 75 C5 8B A4 CD C4 3F 7F 1D C6 4D B9 BA 3F 03 30"),
             new("r331 >> r330", "A7 27 39 C6 9C EA F1 44 71 5C 93 C5 B0 C0 14 40 03 30"),
             new("r330 >> r331", "1A 61 F5 C6 84 A6 CD 45 01 5C FC 46 F4 BE F5 BE 03 31"),
+            new("r332 >> r331", "74 2B 25 C7 39 B6 F1 44 2D BB 37 47 1D EA E9 3F 03 31"),
             new("r331 >> r332", "0B 1B 25 C7 77 0D 77 46 FD B8 36 47 8C 06 AD 3F 03 32"),
             new("r331 >> r333", "99 4A 28 C9 36 E2 AB C6 6D F9 13 C9 00 6C AA BF 03 33"),
             new("r30f >> r334", "92 F8 B1 46 9C 4A 1E C7 57 27 C6 C6 2B 09 C8 3F 03 34"),
@@ -343,6 +346,7 @@ namespace Tptre4
             new("r51c >> r51b", "52 60 D1 C5 0D D9 A3 45 24 38 B7 46 68 C3 3C 40 05 1B"),
             new("r51b >> r51c", "7C 72 C0 C5 DF 57 A4 45 29 FD C4 46 16 2B 95 3F 05 1C"),
             new("r51c >> r51d", "E6 1A 2C 46 66 9F 01 45 41 B7 34 C6 C6 32 68 BF 05 1D"),
+            new("r*** >> r51d", "00 30 2C 46 00 00 02 45 00 40 35 C6 54 7A 68 BF 05 1D"),
             new("r51d >> r51e", "00 20 91 C6 00 1E B6 46 00 20 21 47 00 00 6E BF 05 1E")
         ];
 
