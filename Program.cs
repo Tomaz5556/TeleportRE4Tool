@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 
 namespace Tptre4
@@ -24,6 +24,7 @@ namespace Tptre4
         private const int OffFF32 = -76;
         private const int OffOne2 = -43;
         private const int OffZeros = 19;
+        private const long StageNumberAddress = 0x03404b5c;
 
         private readonly ListBox listBox;
         private readonly TextBox txtAddress;
@@ -350,11 +351,8 @@ namespace Tptre4
             new("r51d >> r51e", "00 20 91 C6 00 1E B6 46 00 20 21 47 00 00 6E BF 05 1E")
         ];
 
-        private static readonly List<Option> OptionsBusca =
+        private static readonly List<Option> OptionsBuscaR1 =
         [
-            new("r*** >> r333", "D9 EB 24 C9 2E 13 CD C6 67 83 0E C9 3F 80 00 00 00 00"),
-            new("r*** >> r400", "E9 F9 95 46 00 00 0C BB A1 FA D2 C5 3F 80 00 00 DB 0F"),
-            new("r*** >> r51d", "00 30 2C 46 00 00 02 45 00 40 35 C6 54 7A 68 BF 05 1D"),
             new("r101 >> r100", "D8 85 BC 47 64 99 D3 C5 36 61 05 C6 86 EF 64 BF 01 00"),
             new("r100 >> r101", "67 B0 4B C7 40 24 B5 42 8C F8 AF 46 34 CF 07 40 01 01"),
             new("r102 >> r101", "CF 2B 91 46 70 7C 70 44 DF E8 4F 45 CB 70 DF BF 01 01"),
@@ -388,7 +386,6 @@ namespace Tptre4
             new("r11d >> r10f", "A5 59 C4 C6 16 00 7A 45 9E 1D 80 46 AA EC AC 3F 01 0F"),
             new("r11e >> r10f", "CA 6C B1 C6 00 00 B2 3B B3 57 12 47 B6 98 EE 3F 01 0F"),
             new("r11f >> r10f", "D0 87 5B 47 3E 0C F4 C6 A9 DB 2C C8 02 CE B8 BF 01 0F"),
-            new("r200 >> r10f", "E4 EE 38 46 DA F0 79 45 D8 67 67 46 87 6F DE BF 01 0F"),
             new("r112 >> r111", "EB 1A 96 46 E1 FF 71 44 92 2A 3C 45 2A 3E 11 C0 01 11"),
             new("r113 >> r111", "AF CB 19 47 93 17 48 45 11 55 D0 C6 CF 7C C0 BF 01 11"),
             new("r111 >> r112", "D8 D6 99 C6 00 00 83 BB 9F 1F 95 C6 99 E8 7C 3F 01 12"),
@@ -418,7 +415,12 @@ namespace Tptre4
             new("r10f >> r11e", "F6 1D 77 47 E0 13 CD C1 A0 EB DF 46 9B C2 90 BF 01 1E"),
             new("r11c >> r11e", "47 41 B7 43 D0 25 CD C1 6B 43 7A C3 0C 01 1A BE 01 1E"),
             new("r10f >> r11f", "00 40 F1 45 00 00 7F C4 00 F0 25 C6 DE 7E BC 3F 01 1F"),
-            new("r10f >> r200", "E6 DB BC C2 E0 9B 10 41 FA F0 43 C3 E4 A8 B6 3F 02 00"),
+            new("r10f >> r200", "E6 DB BC C2 E0 9B 10 41 FA F0 43 C3 E4 A8 B6 3F 02 00")
+        ];
+
+        private static readonly List<Option> OptionsBuscaR2 =
+        [
+            new("r200 >> r10f", "E4 EE 38 46 DA F0 79 45 D8 67 67 46 87 6F DE BF 01 0F"),
             new("r202 >> r200", "C1 64 B1 47 22 FC 77 46 3B 67 86 C7 0E 7D DD BF 02 00"),
             new("r203 >> r201", "6C 14 FB C2 00 00 8E BB 7A 49 DF 44 50 57 3F 40 02 01"),
             new("r208 >> r201", "8C 83 21 47 EA FF F9 44 29 4D 79 C7 D8 E5 F5 BC 02 01"),
@@ -513,9 +515,16 @@ namespace Tptre4
             new("r204 >> r22c", "A6 62 E5 C3 00 00 8E BB BE 5F 77 43 C4 8A 47 40 02 2C"),
             new("r211 >> r22c", "0B 6E 25 C2 00 00 36 BB A5 9A 68 C2 CC 6B 35 40 02 2C"),
             new("r220 >> r22c", "6A E4 1C C3 00 00 F0 BA E4 66 FA 41 00 00 40 40 02 2C"),
+            new("r22a >> r300", "09 66 E2 46 02 D0 84 C6 7A CD 20 C7 70 C3 1B C0 03 00"),
+            new("r22c >> r305", "EE 4D FF 44 00 00 0C BB 92 67 A1 C3 E0 E6 1A BD 03 05"),
+            new("r22c >> r31d", "6E E4 FA 46 64 DE 49 C6 D0 79 33 C7 32 99 4C 3F 03 1D")
+        ];
+
+        private static readonly List<Option> OptionsBuscaR3 =
+        [
+            new("r*** >> r333", "D9 EB 24 C9 2E 13 CD C6 67 83 0E C9 3F 80 00 00 00 00"),
             new("r305 >> r22c", "5C EE 83 C1 00 00 C8 BA B6 7C AD 43 D6 71 40 40 02 2C"),
             new("r31d >> r22c", "8F 97 35 C2 00 00 AC BB DD 0C 44 43 78 2F 45 40 02 2C"),
-            new("r22a >> r300", "09 66 E2 46 02 D0 84 C6 7A CD 20 C7 70 C3 1B C0 03 00"),
             new("r301 >> r300", "BA 6E BE C5 05 20 4B C6 CE 12 08 46 5A 9B B3 3F 03 00"),
             new("r300 >> r301", "3D 92 02 C6 08 C0 DA C5 23 43 FF 45 6F A4 1A C0 03 01"),
             new("r303 >> r301", "50 99 C0 46 F0 49 6A C5 86 AC 39 46 86 21 08 C0 03 01"),
@@ -524,7 +533,6 @@ namespace Tptre4
             new("r306 >> r303", "59 5C 8A C6 00 00 4A BB 29 53 59 C6 6A 1D DD BF 03 03"),
             new("r303 >> r304", "72 10 8A C6 00 00 36 BB 9F F5 BD 44 29 B3 BB BD 03 04"),
             new("r305 >> r304", "05 72 94 C4 00 00 8E BB C7 A6 76 C5 74 D3 CE 3E 03 04"),
-            new("r22c >> r305", "EE 4D FF 44 00 00 0C BB 92 67 A1 C3 E0 E6 1A BD 03 05"),
             new("r304 >> r305", "11 C6 F9 45 00 00 9C BA CB 00 02 46 0C B2 2A C0 03 05"),
             new("r306 >> r305", "85 8E 5D C5 00 00 6E BB A6 C1 01 C6 42 8A 0F BF 03 05"),
             new("r303 >> r306", "0E EB 86 C5 00 62 16 3F 9A D4 0D 45 D7 7F B8 3F 03 06"),
@@ -564,7 +572,6 @@ namespace Tptre4
             new("r31d >> r31b", "E9 46 B1 47 0A DD EA 45 4D 8A B8 C5 C0 EE 36 C0 03 1B"),
             new("r31d >> r31c", "81 DD 22 47 11 00 7A 45 82 DF 17 47 9F 61 45 C0 03 1C"),
             new("r320 >> r31c", "F3 E8 5E C6 00 00 80 BB CC EF 99 C6 70 3F B2 BD 03 1C"),
-            new("r22c >> r31d", "6E E4 FA 46 64 DE 49 C6 D0 79 33 C7 32 99 4C 3F 03 1D"),
             new("r31b >> r31d", "17 36 EE C5 21 FC 3B C5 41 65 6F C5 3A 10 94 3F 03 1D"),
             new("r31c >> r31d", "15 AA 13 47 48 98 A1 C5 88 45 63 C7 40 64 FA BC 03 1D"),
             new("r31c >> r320", "CA 14 EB 46 E6 01 BD 45 A8 42 86 47 24 2D 34 C0 03 20"),
@@ -587,7 +594,12 @@ namespace Tptre4
             new("r332 >> r331", "74 2B 25 C7 39 B6 F1 44 2D BB 37 47 1D EA E9 3F 03 31"),
             new("r331 >> r332", "0B 1B 25 C7 77 0D 77 46 FD B8 36 47 8C 06 AD 3F 03 32"),
             new("r331 >> r333", "99 4A 28 C9 36 E2 AB C6 6D F9 13 C9 00 6C AA BF 03 33"),
-            new("r30f >> r334", "92 F8 B1 46 9C 4A 1E C7 57 27 C6 C6 2B 09 C8 3F 03 34"),
+            new("r30f >> r334", "92 F8 B1 46 9C 4A 1E C7 57 27 C6 C6 2B 09 C8 3F 03 34")
+        ];
+
+        private static readonly List<Option> OptionsBuscaR4 =
+        [
+            new("r*** >> r400", "E9 F9 95 46 00 00 0C BB A1 FA D2 C5 3F 80 00 00 DB 0F"),
             new("r406 >> r405", "28 3F C1 C5 02 20 4B C6 C7 CE 07 46 2E C5 BC 3F 04 05"),
             new("r405 >> r406", "C6 F0 02 C6 09 C0 DA C5 7F 97 FF 45 4D BA 1B C0 04 06"),
             new("r40a >> r406", "0E A4 D8 46 DD FF F9 44 4B 80 06 46 DA 6F 68 BF 04 06"),
@@ -605,7 +617,12 @@ namespace Tptre4
             new("r410 >> r411", "7A 07 50 C6 D2 D3 D9 44 14 6A AF C6 88 FB 43 40 04 11"),
             new("r40e >> r40d", "F5 B1 FA 45 00 00 C6 3B 58 E2 5F 46 5C 43 DA BF 04 0D"),
             new("r411 >> r40d", "34 DA 06 C6 00 00 83 BB A8 8F E6 C5 8A F9 B2 3F 04 0D"),
-            new("r40d >> r40e", "23 74 70 C3 E9 28 78 C5 06 51 D4 46 49 A7 B8 3F 04 0E"),
+            new("r40d >> r40e", "23 74 70 C3 E9 28 78 C5 06 51 D4 46 49 A7 B8 3F 04 0E")
+        ];
+
+        private static readonly List<Option> OptionsBuscaR5 =
+        [
+            new("r*** >> r51d", "00 30 2C 46 00 00 02 45 00 40 35 C6 54 7A 68 BF 05 1D"),
             new("r500 >> r501", "D8 D6 99 C6 00 00 83 BB 9F 1F 95 C6 99 E8 7C 3F 05 01"),
             new("r502 >> r501", "D7 8F 9B C5 00 80 04 C6 CE 35 4D 47 1E 52 1E C0 05 01"),
             new("r501 >> r502", "9D 80 2B C7 58 9A 16 C2 73 45 66 C6 D7 A3 00 40 05 02"),
@@ -655,6 +672,8 @@ namespace Tptre4
             new("r51b >> r51c", "7C 72 C0 C5 DF 57 A4 45 29 FD C4 46 16 2B 95 3F 05 1C"),
             new("r51c >> r51d", "E6 1A 2C 46 66 9F 01 45 41 B7 34 C6 C6 32 68 BF 05 1D")
         ];
+
+        private static List<Option> OptionsBuscaAtual;
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern IntPtr OpenProcess(uint dwDesiredAccess, bool bInheritHandle, int dwProcessId);
@@ -966,6 +985,29 @@ namespace Tptre4
                 lblStatus.Text = "Erro ao abrir. Abra a ferramenta no modo administrador!";
                 return;
             }
+            // Ler o numero da fase (stage number) do endereço 0x03404b5c para selecionar o grupo de busca correto
+            byte[] stageBuf = new byte[2];
+            ReadProcessMemory(hProc, new IntPtr(StageNumberAddress), stageBuf, 2, out _);
+            ushort stageNum = BitConverter.ToUInt16(stageBuf, 0);
+            int stageGroup = (stageNum >> 8) & 0xFF; // primeiro byte: 01=r1, 02=r2, 03=r3, 04=r4, 05=r5
+            if (stageGroup >= 1 && stageGroup <= 5)
+            {
+                 OptionsBuscaAtual = stageGroup switch
+                {
+                    1 => OptionsBuscaR1,
+                    2 => OptionsBuscaR2,
+                    3 => OptionsBuscaR3,
+                    4 => OptionsBuscaR4,
+                    _ => OptionsBuscaR5
+                };
+            }
+            else
+            {
+                OptionsBuscaAtual = OptionsBuscaR1;
+            }
+            // Força reconstrução do autômato Aho-Corasick com a lista do grupo de fase atual
+            AcBuilt = false;
+
             // Procura um padrão de bytes na memória do jogo para localizar o AEV do cenário e retornar o endereço encontrado
             lblStatus.Text = "Injetando no AEV do cenário...";
             lblStatus.Refresh();
@@ -1004,14 +1046,14 @@ namespace Tptre4
                 var uniqueNeedles = new List<byte[]>();
                 var uniqueToOpts = new List<List<int>>();
                 var keyToUnique = new Dictionary<string, int>();
-                for (int pi = 0; pi < OptionsBusca.Count; pi++)
+                for (int pi = 0; pi < OptionsBuscaAtual.Count; pi++)
                 {
-                    string key = BitConverter.ToString(OptionsBusca[pi].Values);
+                    string key = BitConverter.ToString(OptionsBuscaAtual[pi].Values);
                     if (!keyToUnique.TryGetValue(key, out int ui))
                     {
                         ui = uniqueNeedles.Count;
                         keyToUnique[key] = ui;
-                        uniqueNeedles.Add(OptionsBusca[pi].Values);
+                        uniqueNeedles.Add(OptionsBuscaAtual[pi].Values);
                         uniqueToOpts.Add([]);
                     }
                     uniqueToOpts[ui].Add(pi);
@@ -1200,7 +1242,7 @@ namespace Tptre4
         private static IntPtr SearchMemoryAll(IntPtr hProc)
         {
             BuildAc();
-            int n = OptionsBusca.Count;
+            int n = OptionsBuscaAtual.Count;
             IntPtr[] foundAddr = new IntPtr[n];
             bool[] found = new bool[n];
 
