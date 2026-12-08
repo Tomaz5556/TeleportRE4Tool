@@ -24,7 +24,7 @@ namespace Tptre4
         private const int OffFF32 = -76;
         private const int OffOne2 = -43;
         private const int OffZeros = 19;
-        private const long StageNumberAddress = 0x03404b5c;
+        private const long StageNumberAddress = 0x03404B5C;
 
         private readonly ListBox listBox;
         private readonly TextBox txtAddress;
@@ -985,11 +985,11 @@ namespace Tptre4
                 lblStatus.Text = "Erro ao abrir. Abra a ferramenta no modo administrador!";
                 return;
             }
-            // Ler o numero da fase (stage number) do endereço 0x03404b5c para selecionar o grupo de busca correto
+            // Ler o número da fase para selecionar o grupo de busca correto
             byte[] stageBuf = new byte[2];
             ReadProcessMemory(hProc, new IntPtr(StageNumberAddress), stageBuf, 2, out _);
             ushort stageNum = BitConverter.ToUInt16(stageBuf, 0);
-            int stageGroup = (stageNum >> 8) & 0xFF; // primeiro byte: 01=r1, 02=r2, 03=r3, 04=r4, 05=r5
+            int stageGroup = (stageNum >> 8) & 0xFF;
             if (stageGroup >= 1 && stageGroup <= 5)
             {
                  OptionsBuscaAtual = stageGroup switch
@@ -1005,9 +1005,7 @@ namespace Tptre4
             {
                 OptionsBuscaAtual = OptionsBuscaR1;
             }
-            // Força reconstrução do autômato Aho-Corasick com a lista do grupo de fase atual
             AcBuilt = false;
-
             // Procura um padrão de bytes na memória do jogo para localizar o AEV do cenário e retornar o endereço encontrado
             lblStatus.Text = "Injetando no AEV do cenário...";
             lblStatus.Refresh();
