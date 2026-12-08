@@ -354,175 +354,172 @@ namespace Tptre4
 
         private static readonly List<Option> OptionsBuscaSt1 =
         [
-            new("r104", "94 62 B5 C4 0A 2F D5 C4 69 4E 40 C6 3F 80 00 00 57 BA"),
-            new("r100", "67 B0 4B C7 40 24 B5 42 8C F8 AF 46 34 CF 07 40 01 01"),
-            new("r101", "D8 85 BC 47 64 99 D3 C5 36 61 05 C6 86 EF 64 BF 01 00"),
-            new("r102", "CF 2B 91 46 70 7C 70 44 DF E8 4F 45 CB 70 DF BF 01 01"),
-            new("r103", "AF CB 19 47 93 17 48 45 11 55 D0 C6 CF 7C C0 BF 01 01"),
-            new("r105", "9D 02 B5 47 89 7A A1 C5 55 83 3B C7 AE 6A DF BF 01 07"),
-            new("r108", "D7 8F 9B C5 00 80 04 C6 CE 35 4D 47 1E 52 1E C0 01 02"),
-            new("r106", "10 F6 13 46 68 97 17 42 81 B7 3D C4 8B 3F 13 C0 01 03"),
-            new("r107", "E6 A7 D7 46 0C 17 90 C2 82 9E D8 C6 A2 C8 91 BF 01 04"),
-            new("r108", "31 EF BD 47 79 B6 0C 45 C2 21 50 46 14 06 80 3F 01 09"),
-            new("r109", "06 C5 B8 47 AC EF 0C 45 1F AB 4A 46 50 F3 F7 BF 01 08"),
-            new("r10a", "C1 8D 00 48 C5 D3 12 45 F7 E1 2D 46 10 0B DD BF 01 09"),
-            new("r10b", "1D 9A CA 47 8A E3 92 C5 2A 78 5E 47 90 C7 C1 BF 01 0A"),
-            new("r10c", "4C 1E 16 48 E4 54 86 42 A3 E6 2D 48 4D BA 27 C0 01 1B"),
-            new("r10d", "0B 82 09 48 1C 12 1D C4 D3 FD 56 C7 66 E3 43 BF 01 1B"),
-            new("r10e", "B5 73 FE 47 CC E0 0B 44 C0 92 74 46 70 B5 43 C0 01 09"),
-            new("r10e", "B5 73 FE 47 CC E0 0B 44 C0 92 74 46 70 B5 43 C0 01 19"),
-            new("r10f", "00 40 F1 45 00 00 7F C4 00 F0 25 C6 DE 7E BC 3F 01 1F"),
-            new("r111", "0F F9 39 C7 60 46 3D 41 7D 5C DD 45 8E CA F1 3F 01 13"),
-            new("r112", "EB 1A 96 46 E1 FF 71 44 92 2A 3C 45 2A 3E 11 C0 01 11"),
-            new("r113", "AF CB 19 47 93 17 48 45 11 55 D0 C6 CF 7C C0 BF 01 11"),
-            new("r117", "DC E7 B6 46 C4 E6 3B 46 98 E3 CE C6 F4 08 B6 BF 01 18"),
-            new("r118", "31 EF BD 47 79 B6 0C 45 C2 21 50 46 14 06 80 3F 01 19"),
-            new("r119", "FF AC B8 47 6D 1E 0D 45 20 E8 4A 46 6C C1 EB BF 01 18"),
-            new("r11a", "47 73 00 48 E7 A3 0F 45 27 2A 31 46 3D 2E F7 BF 01 19"),
-            new("r11b", "75 46 CB 47 8E E3 92 C5 F0 BB 5F 47 32 2A DF BF 01 1A"),
-            new("r11c", "27 86 B4 44 F6 20 12 44 3F C5 DA C6 9A 23 C5 BF 01 13"),
-            new("r11d", "64 9E F6 47 B4 F6 2E C5 E3 A2 0C C7 AB 57 77 BF 01 1C"),
-            new("r11e", "44 EE CC 47 6A 80 A7 C4 1B 9F 9C C6 86 A7 39 40 01 1C"),
-            new("r11f", "D0 87 5B 47 3E 0C F4 C6 A9 DB 2C C8 02 CE B8 BF 01 0F")
+            new("0100", "67 B0 4B C7 40 24 B5 42 8C F8 AF 46 34 CF 07 40 01 01"),
+            new("0101", "D8 85 BC 47 64 99 D3 C5 36 61 05 C6 86 EF 64 BF 01 00"),
+            new("0102", "CF 2B 91 46 70 7C 70 44 DF E8 4F 45 CB 70 DF BF 01 01"),
+            new("0103", "AF CB 19 47 93 17 48 45 11 55 D0 C6 CF 7C C0 BF 01 01"),
+            new("0104", "94 62 B5 C4 0A 2F D5 C4 69 4E 40 C6 3F 80 00 00 57 BA"),
+            new("0105", "9D 02 B5 47 89 7A A1 C5 55 83 3B C7 AE 6A DF BF 01 07"),
+            new("0106", "10 F6 13 46 68 97 17 42 81 B7 3D C4 8B 3F 13 C0 01 03"),
+            new("0107", "E6 A7 D7 46 0C 17 90 C2 82 9E D8 C6 A2 C8 91 BF 01 04"),
+            new("0108", "31 EF BD 47 79 B6 0C 45 C2 21 50 46 14 06 80 3F 01 09"),
+            new("0109", "06 C5 B8 47 AC EF 0C 45 1F AB 4A 46 50 F3 F7 BF 01 08"),
+            new("010A", "C1 8D 00 48 C5 D3 12 45 F7 E1 2D 46 10 0B DD BF 01 09"),
+            new("010B", "1D 9A CA 47 8A E3 92 C5 2A 78 5E 47 90 C7 C1 BF 01 0A"),
+            new("010C", "4C 1E 16 48 E4 54 86 42 A3 E6 2D 48 4D BA 27 C0 01 1B"),
+            new("010D", "0B 82 09 48 1C 12 1D C4 D3 FD 56 C7 66 E3 43 BF 01 1B"),
+            new("010E", "B5 73 FE 47 CC E0 0B 44 C0 92 74 46 70 B5 43 C0 01 09"),
+            new("010E", "B5 73 FE 47 CC E0 0B 44 C0 92 74 46 70 B5 43 C0 01 19"),
+            new("010F", "00 40 F1 45 00 00 7F C4 00 F0 25 C6 DE 7E BC 3F 01 1F"),
+            new("0111", "0F F9 39 C7 60 46 3D 41 7D 5C DD 45 8E CA F1 3F 01 13"),
+            new("0112", "EB 1A 96 46 E1 FF 71 44 92 2A 3C 45 2A 3E 11 C0 01 11"),
+            new("0113", "AF CB 19 47 93 17 48 45 11 55 D0 C6 CF 7C C0 BF 01 11"),
+            new("0117", "DC E7 B6 46 C4 E6 3B 46 98 E3 CE C6 F4 08 B6 BF 01 18"),
+            new("0118", "31 EF BD 47 79 B6 0C 45 C2 21 50 46 14 06 80 3F 01 19"),
+            new("0119", "FF AC B8 47 6D 1E 0D 45 20 E8 4A 46 6C C1 EB BF 01 18"),
+            new("011A", "47 73 00 48 E7 A3 0F 45 27 2A 31 46 3D 2E F7 BF 01 19"),
+            new("011B", "75 46 CB 47 8E E3 92 C5 F0 BB 5F 47 32 2A DF BF 01 1A"),
+            new("011C", "27 86 B4 44 F6 20 12 44 3F C5 DA C6 9A 23 C5 BF 01 13"),
+            new("011D", "64 9E F6 47 B4 F6 2E C5 E3 A2 0C C7 AB 57 77 BF 01 1C"),
+            new("011E", "44 EE CC 47 6A 80 A7 C4 1B 9F 9C C6 86 A7 39 40 01 1C"),
+            new("011F", "D0 87 5B 47 3E 0C F4 C6 A9 DB 2C C8 02 CE B8 BF 01 0F")
         ];
 
         private static readonly List<Option> OptionsBuscaSt2 =
         [
-            new("r20d", "31 9C 8F C3 D4 13 7A C4 A3 E8 59 46 3F 80 00 00 DC 0F"),
-            new("r200", "2F 69 A2 C5 00 00 C8 BA 13 43 9A C3 0C A8 B9 3F 02 02"),
-            new("r201", "93 20 F0 C6 17 DE 81 45 27 B7 B3 C6 00 A3 3D BE 02 03"),
-            new("r202", "C1 64 B1 47 22 FC 77 46 3B 67 86 C7 0E 7D DD BF 02 00"),
-            new("r203", "E7 8E 18 C6 57 A9 81 45 42 EC 26 C6 F4 D6 8C 3F 02 07"),
-            new("r204", "23 18 6C C0 05 E0 2B 46 80 64 CE C7 EC CE E9 3C 02 08"),
-            new("r205", "5A 7F 15 46 FD 7F BB 45 66 07 65 C5 C4 DC DF BF 02 04"),
-            new("r206", "FE 65 D1 C6 00 00 BC 3B 91 60 24 43 C0 4E EB 3F 02 0D"),
-            new("r207", "53 12 9F 46 FB 9F 0C 46 26 CD 62 C7 6E 29 D1 BE 02 02"),
-            new("r208", "8C 83 21 47 EA FF F9 44 29 4D 79 C7 D8 E5 F5 BC 02 01"),
-            new("r209", "ED 65 F8 43 C0 35 39 41 45 F6 CF 42 F6 E6 3D 40 02 0A"),
-            new("r20a", "8E A9 9C C7 F1 1F E1 45 B4 69 56 45 50 7F B6 3D 02 09"),
-            new("r20b", "9F B3 47 C2 F5 BF 5A 45 AD EB 13 C4 24 A1 96 3E 02 0C"),
-            new("r20c", "20 B9 3F 46 80 BB 41 C0 C2 9D 06 C7 38 9E 24 BE 02 0A"),
-            new("r20e", "7F F6 52 46 00 00 20 BB 59 6D EE 46 84 01 46 C0 02 0D"),
-            new("r20f", "92 B4 19 47 F4 BF 5A 45 21 E4 26 46 14 47 9E BF 02 0C"),
-            new("r210", "48 EF 87 42 04 00 FA 45 46 A8 17 C7 08 0E 36 BE 02 06"),
-            new("r211", "00 C0 7D 45 00 00 00 00 00 80 F7 44 DC 0F C9 BF 02 12"),
-            new("r212", "00 00 91 44 00 00 00 00 00 38 9A 46 DA A0 D5 3F 02 11"),
-            new("r213", "62 DB 12 46 00 10 96 BD FF 48 A0 C6 37 B3 F3 BD 02 11"),
-            new("r214", "38 83 93 C6 00 00 36 BB 79 DA 4F C7 DC 1F B6 3F 02 13"),
-            new("r215", "92 20 BC 46 A0 E8 3A 45 5C 82 04 43 36 94 F0 BF 02 18"),
-            new("r216", "1B A6 FE 46 00 00 89 BD FA 29 99 46 76 ED CC BF 02 11"),
-            new("r217", "DB C2 3C C5 D0 A8 FA 45 53 C5 A6 C6 0C 33 C0 3F 02 14"),
-            new("r218", "8D 39 E6 46 40 84 A4 40 79 9C AF C6 8D 7A D6 BF 02 14"),
-            new("r219", "13 77 92 43 6A FB 79 45 F0 7A 45 C7 1C BB 6E BE 02 01"),
-            new("r21a", "E8 77 9B 47 E5 7F BB 44 32 0C 62 C6 00 0F EF BE 02 25"),
-            new("r21b", "B1 9B B7 C6 47 EE AA C5 F9 6C 2E C7 20 54 E9 BF 02 1A"),
-            new("r21d", "C9 93 AD 46 00 00 98 BB 7F 65 0E C6 10 B1 B8 BF 02 24"),
-            new("r220", "8B BE E5 C6 F1 EF 80 45 D5 A3 DD 46 84 0F FF BF 02 23"),
-            new("r221", "79 55 96 46 8A 3A 01 C6 13 95 71 C7 43 E7 CF BF 02 29"),
-            new("r222", "3E B0 DB 43 B8 FF 15 44 58 6F 31 C7 A8 88 5F BD 02 10"),
-            new("r223", "99 B2 99 44 00 00 72 BB 1B 14 B9 C5 33 B3 22 3F 02 20"),
-            new("r224", "1B 5B 0B 46 D4 41 BC 42 57 A5 DA C6 CC 4F FE BF 02 23"),
-            new("r225", "2E 2B 5B C5 FE 3F 9C 45 B5 41 A9 46 07 0C 44 40 02 26"),
-            new("r226", "F0 1B 36 46 E8 05 7A 42 B1 65 CD C2 EA 54 DC BF 02 27"),
-            new("r227", "57 9E 75 C1 FE E7 80 45 35 D1 74 46 EE D0 40 40 02 28"),
-            new("r228", "64 27 53 43 FB 4B 1A 47 03 43 8F 46 88 A6 60 3D 02 27"),
-            new("r229", "F3 BD 2A C7 7E 24 51 44 4E 39 6A 45 F0 DB C9 3F 02 21"),
-            new("r22a", "98 1C 2A 42 74 8D 7C 45 B7 3B 5F C6 C4 F6 23 BE 02 28"),
-            new("r22b", "41 9A CF 44 6D 42 91 44 DA 63 F5 45 E3 51 0A C0 02 20"),
-            new("r22c", "DA EF 05 C6 00 00 5E BB D6 ED E8 C6 50 48 0C BE 02 04")
+            new("0200", "2F 69 A2 C5 00 00 C8 BA 13 43 9A C3 0C A8 B9 3F 02 02"),
+            new("0201", "93 20 F0 C6 17 DE 81 45 27 B7 B3 C6 00 A3 3D BE 02 03"),
+            new("0202", "C1 64 B1 47 22 FC 77 46 3B 67 86 C7 0E 7D DD BF 02 00"),
+            new("0203", "E7 8E 18 C6 57 A9 81 45 42 EC 26 C6 F4 D6 8C 3F 02 07"),
+            new("0204", "23 18 6C C0 05 E0 2B 46 80 64 CE C7 EC CE E9 3C 02 08"),
+            new("0205", "5A 7F 15 46 FD 7F BB 45 66 07 65 C5 C4 DC DF BF 02 04"),
+            new("0206", "FE 65 D1 C6 00 00 BC 3B 91 60 24 43 C0 4E EB 3F 02 0D"),
+            new("0207", "53 12 9F 46 FB 9F 0C 46 26 CD 62 C7 6E 29 D1 BE 02 02"),
+            new("0208", "8C 83 21 47 EA FF F9 44 29 4D 79 C7 D8 E5 F5 BC 02 01"),
+            new("0209", "ED 65 F8 43 C0 35 39 41 45 F6 CF 42 F6 E6 3D 40 02 0A"),
+            new("020A", "8E A9 9C C7 F1 1F E1 45 B4 69 56 45 50 7F B6 3D 02 09"),
+            new("020B", "9F B3 47 C2 F5 BF 5A 45 AD EB 13 C4 24 A1 96 3E 02 0C"),
+            new("020C", "20 B9 3F 46 80 BB 41 C0 C2 9D 06 C7 38 9E 24 BE 02 0A"),
+            new("020D", "31 9C 8F C3 D4 13 7A C4 A3 E8 59 46 3F 80 00 00 DC 0F"),
+            new("020E", "7F F6 52 46 00 00 20 BB 59 6D EE 46 84 01 46 C0 02 0D"),
+            new("020F", "92 B4 19 47 F4 BF 5A 45 21 E4 26 46 14 47 9E BF 02 0C"),
+            new("0210", "48 EF 87 42 04 00 FA 45 46 A8 17 C7 08 0E 36 BE 02 06"),
+            new("0211", "00 C0 7D 45 00 00 00 00 00 80 F7 44 DC 0F C9 BF 02 12"),
+            new("0212", "00 00 91 44 00 00 00 00 00 38 9A 46 DA A0 D5 3F 02 11"),
+            new("0213", "62 DB 12 46 00 10 96 BD FF 48 A0 C6 37 B3 F3 BD 02 11"),
+            new("0214", "38 83 93 C6 00 00 36 BB 79 DA 4F C7 DC 1F B6 3F 02 13"),
+            new("0215", "92 20 BC 46 A0 E8 3A 45 5C 82 04 43 36 94 F0 BF 02 18"),
+            new("0216", "1B A6 FE 46 00 00 89 BD FA 29 99 46 76 ED CC BF 02 11"),
+            new("0217", "DB C2 3C C5 D0 A8 FA 45 53 C5 A6 C6 0C 33 C0 3F 02 14"),
+            new("0218", "8D 39 E6 46 40 84 A4 40 79 9C AF C6 8D 7A D6 BF 02 14"),
+            new("0219", "13 77 92 43 6A FB 79 45 F0 7A 45 C7 1C BB 6E BE 02 01"),
+            new("021A", "E8 77 9B 47 E5 7F BB 44 32 0C 62 C6 00 0F EF BE 02 25"),
+            new("021B", "B1 9B B7 C6 47 EE AA C5 F9 6C 2E C7 20 54 E9 BF 02 1A"),
+            new("021D", "C9 93 AD 46 00 00 98 BB 7F 65 0E C6 10 B1 B8 BF 02 24"),
+            new("0220", "8B BE E5 C6 F1 EF 80 45 D5 A3 DD 46 84 0F FF BF 02 23"),
+            new("0221", "79 55 96 46 8A 3A 01 C6 13 95 71 C7 43 E7 CF BF 02 29"),
+            new("0222", "3E B0 DB 43 B8 FF 15 44 58 6F 31 C7 A8 88 5F BD 02 10"),
+            new("0223", "99 B2 99 44 00 00 72 BB 1B 14 B9 C5 33 B3 22 3F 02 20"),
+            new("0224", "1B 5B 0B 46 D4 41 BC 42 57 A5 DA C6 CC 4F FE BF 02 23"),
+            new("0225", "2E 2B 5B C5 FE 3F 9C 45 B5 41 A9 46 07 0C 44 40 02 26"),
+            new("0226", "F0 1B 36 46 E8 05 7A 42 B1 65 CD C2 EA 54 DC BF 02 27"),
+            new("0227", "57 9E 75 C1 FE E7 80 45 35 D1 74 46 EE D0 40 40 02 28"),
+            new("0228", "64 27 53 43 FB 4B 1A 47 03 43 8F 46 88 A6 60 3D 02 27"),
+            new("0229", "F3 BD 2A C7 7E 24 51 44 4E 39 6A 45 F0 DB C9 3F 02 21"),
+            new("022A", "98 1C 2A 42 74 8D 7C 45 B7 3B 5F C6 C4 F6 23 BE 02 28"),
+            new("022B", "41 9A CF 44 6D 42 91 44 DA 63 F5 45 E3 51 0A C0 02 20"),
+            new("022C", "DA EF 05 C6 00 00 5E BB D6 ED E8 C6 50 48 0C BE 02 04")
         ];
 
         private static readonly List<Option> OptionsBuscaSt3 =
         [
-            new("r333", "D9 EB 24 C9 2E 13 CD C6 67 83 0E C9 3F 80 00 00 00 00"),
-            new("r300", "3D 92 02 C6 08 C0 DA C5 23 43 FF 45 6F A4 1A C0 03 01"),
-            new("r301", "BA 6E BE C5 05 20 4B C6 CE 12 08 46 5A 9B B3 3F 03 00"),
-            new("r303", "50 99 C0 46 F0 49 6A C5 86 AC 39 46 86 21 08 C0 03 01"),
-            new("r304", "DE 16 30 C6 00 00 72 BB CC 27 2A 46 AA C3 48 C0 03 03"),
-            new("r305", "05 72 94 C4 00 00 8E BB C7 A6 76 C5 74 D3 CE 3E 03 04"),
-            new("r306", "85 8E 5D C5 00 00 6E BB A6 C1 01 C6 42 8A 0F BF 03 05"),
-            new("r307", "85 3F 83 45 39 09 7A 45 97 3C B4 46 E8 FF C4 3F 03 06"),
-            new("r308", "E2 77 16 C6 66 09 7A 45 74 60 A5 45 28 AA D0 BD 03 06"),
-            new("r309", "7D 83 7B C4 A8 D6 07 C5 D6 33 60 46 E4 30 D4 BF 03 0E"),
-            new("r30a", "D6 53 F6 45 00 1F 00 40 DF C7 61 46 7E 0A FA BF 03 09"),
-            new("r30b", "D4 F1 5B C6 B2 44 9C 45 1D D1 D5 C5 28 CC 24 BE 03 06"),
-            new("r30c", "6A 94 8F 46 00 00 A9 3B C2 52 D6 45 E0 6C EC BE 03 0B"),
-            new("r30d", "FF CC FE 43 00 00 72 BB 55 DE 66 45 E4 02 42 40 03 11"),
-            new("r30e", "2B 77 6B C5 00 00 BC 3B 26 AD F2 C5 02 FF 87 BE 03 0C"),
-            new("r30f", "DF 01 14 46 00 00 36 BB 29 1E C1 46 48 CD CA BF 03 0D"),
-            new("r310", "9E 51 E7 C5 00 00 36 BB 80 83 85 C6 40 50 C8 3F 03 11"),
-            new("r311", "81 03 22 C6 00 00 BE 3B 30 D6 4D C6 8E 32 D8 BF 03 10"),
-            new("r312", "89 98 31 C5 00 00 64 BB B1 54 CD 46 1E 35 C2 3F 03 0D"),
-            new("r315", "4B 4D 00 C3 00 00 9C BA 20 B7 F3 C5 80 60 10 BE 03 16"),
-            new("r316", "62 C5 3D C6 00 00 BC 3B BD 58 A4 C5 E7 F5 40 40 03 15"),
-            new("r317", "2F 5B 15 47 F4 5F 9F C5 4F 7F B6 46 78 B6 47 C0 03 16"),
-            new("r318", "63 11 EC 46 00 00 C6 3B 3F 30 08 C7 DC 31 DD BF 03 17"),
-            new("r31a", "83 07 A0 C7 25 C0 5A 45 E3 A6 87 C6 34 B2 8A 3F 03 1B"),
-            new("r31b", "58 5E 46 47 07 38 47 C5 27 44 27 42 1A 47 EB BF 03 1A"),
-            new("r31c", "15 AA 13 47 48 98 A1 C5 88 45 63 C7 40 64 FA BC 03 1D"),
-            new("r31d", "E9 46 B1 47 0A DD EA 45 4D 8A B8 C5 C0 EE 36 C0 03 1B"),
-            new("r320", "F3 E8 5E C6 00 00 80 BB CC EF 99 C6 70 3F B2 BD 03 1C"),
-            new("r321", "AB FD D3 46 A0 3D CC 45 8C 41 4D C6 B0 A0 81 3F 03 20"),
-            new("r325", "42 4F BD 46 AC DE 55 46 7C 8E 8F C7 3E 92 79 3F 03 21"),
-            new("r326", "AB 0A 26 45 9E 4F 1F 45 83 B6 FF C5 C9 70 D8 3E 03 25"),
-            new("r327", "52 60 D1 C5 0D D9 A3 45 24 38 B7 46 68 C3 3C 40 03 26"),
-            new("r329", "D2 46 76 C6 20 41 40 45 4D F7 62 45 2C 44 BC 3F 03 27"),
-            new("r330", "98 94 1B 46 52 BD 76 C5 69 4F 54 46 FB 70 48 40 03 29"),
-            new("r331", "A7 27 39 C6 9C EA F1 44 71 5C 93 C5 B0 C0 14 40 03 30"),
-            new("r332", "74 2B 25 C7 39 B6 F1 44 2D BB 37 47 1D EA E9 3F 03 31"), // Não tem corrigir esse
-            new("r334", "5E 56 FA 45 00 00 4A BB 2E D0 8D C5 69 2F E1 BE 03 15")
+            new("0300", "3D 92 02 C6 08 C0 DA C5 23 43 FF 45 6F A4 1A C0 03 01"),
+            new("0301", "BA 6E BE C5 05 20 4B C6 CE 12 08 46 5A 9B B3 3F 03 00"),
+            new("0303", "50 99 C0 46 F0 49 6A C5 86 AC 39 46 86 21 08 C0 03 01"),
+            new("0304", "DE 16 30 C6 00 00 72 BB CC 27 2A 46 AA C3 48 C0 03 03"),
+            new("0305", "05 72 94 C4 00 00 8E BB C7 A6 76 C5 74 D3 CE 3E 03 04"),
+            new("0306", "85 8E 5D C5 00 00 6E BB A6 C1 01 C6 42 8A 0F BF 03 05"),
+            new("0307", "85 3F 83 45 39 09 7A 45 97 3C B4 46 E8 FF C4 3F 03 06"),
+            new("0308", "E2 77 16 C6 66 09 7A 45 74 60 A5 45 28 AA D0 BD 03 06"),
+            new("0309", "7D 83 7B C4 A8 D6 07 C5 D6 33 60 46 E4 30 D4 BF 03 0E"),
+            new("030A", "D6 53 F6 45 00 1F 00 40 DF C7 61 46 7E 0A FA BF 03 09"),
+            new("030B", "D4 F1 5B C6 B2 44 9C 45 1D D1 D5 C5 28 CC 24 BE 03 06"),
+            new("030C", "6A 94 8F 46 00 00 A9 3B C2 52 D6 45 E0 6C EC BE 03 0B"),
+            new("030D", "FF CC FE 43 00 00 72 BB 55 DE 66 45 E4 02 42 40 03 11"),
+            new("030E", "2B 77 6B C5 00 00 BC 3B 26 AD F2 C5 02 FF 87 BE 03 0C"),
+            new("030F", "DF 01 14 46 00 00 36 BB 29 1E C1 46 48 CD CA BF 03 0D"),
+            new("0310", "9E 51 E7 C5 00 00 36 BB 80 83 85 C6 40 50 C8 3F 03 11"),
+            new("0311", "81 03 22 C6 00 00 BE 3B 30 D6 4D C6 8E 32 D8 BF 03 10"),
+            new("0312", "89 98 31 C5 00 00 64 BB B1 54 CD 46 1E 35 C2 3F 03 0D"),
+            new("0315", "4B 4D 00 C3 00 00 9C BA 20 B7 F3 C5 80 60 10 BE 03 16"),
+            new("0316", "62 C5 3D C6 00 00 BC 3B BD 58 A4 C5 E7 F5 40 40 03 15"),
+            new("0317", "2F 5B 15 47 F4 5F 9F C5 4F 7F B6 46 78 B6 47 C0 03 16"),
+            new("0318", "63 11 EC 46 00 00 C6 3B 3F 30 08 C7 DC 31 DD BF 03 17"),
+            new("031A", "83 07 A0 C7 25 C0 5A 45 E3 A6 87 C6 34 B2 8A 3F 03 1B"),
+            new("031B", "58 5E 46 47 07 38 47 C5 27 44 27 42 1A 47 EB BF 03 1A"),
+            new("031C", "15 AA 13 47 48 98 A1 C5 88 45 63 C7 40 64 FA BC 03 1D"),
+            new("031D", "E9 46 B1 47 0A DD EA 45 4D 8A B8 C5 C0 EE 36 C0 03 1B"),
+            new("0320", "F3 E8 5E C6 00 00 80 BB CC EF 99 C6 70 3F B2 BD 03 1C"),
+            new("0321", "AB FD D3 46 A0 3D CC 45 8C 41 4D C6 B0 A0 81 3F 03 20"),
+            new("0325", "42 4F BD 46 AC DE 55 46 7C 8E 8F C7 3E 92 79 3F 03 21"),
+            new("0326", "AB 0A 26 45 9E 4F 1F 45 83 B6 FF C5 C9 70 D8 3E 03 25"),
+            new("0327", "52 60 D1 C5 0D D9 A3 45 24 38 B7 46 68 C3 3C 40 03 26"),
+            new("0329", "D2 46 76 C6 20 41 40 45 4D F7 62 45 2C 44 BC 3F 03 27"),
+            new("0330", "98 94 1B 46 52 BD 76 C5 69 4F 54 46 FB 70 48 40 03 29"),
+            new("0331", "A7 27 39 C6 9C EA F1 44 71 5C 93 C5 B0 C0 14 40 03 30"),
+            new("0332", "74 2B 25 C7 39 B6 F1 44 2D BB 37 47 1D EA E9 3F 03 31"), // Não tem como corrigir esse
+            new("0333", "D9 EB 24 C9 2E 13 CD C6 67 83 0E C9 3F 80 00 00 00 00"),
+            new("0334", "5E 56 FA 45 00 00 4A BB 2E D0 8D C5 69 2F E1 BE 03 15")
         ];
 
         private static readonly List<Option> OptionsBuscaSt4 =
         [
-            new("r400", "E9 F9 95 46 00 00 0C BB A1 FA D2 C5 3F 80 00 00 DB 0F"),
-            new("r405", "C6 F0 02 C6 09 C0 DA C5 7F 97 FF 45 4D BA 1B C0 04 06"),
-            new("r406", "28 3F C1 C5 02 20 4B C6 C7 CE 07 46 2E C5 BC 3F 04 05"),
-            new("r40a", "0E A4 D8 46 DD FF F9 44 4B 80 06 46 DA 6F 68 BF 04 06"),
-            new("r40b", "AE EE 7D 45 39 09 7A 45 9E 1A B5 46 48 8C B6 3F 04 0A"),
-            new("r40c", "B5 D9 1A C6 66 09 7A 45 12 D1 A9 45 C0 3C FA BB 04 0A"),
-            new("r40d", "47 A4 22 C4 A8 D6 07 C5 9A B3 5E 46 EF 06 C1 BF 04 11"),
-            new("r40e", "F5 B1 FA 45 00 00 C6 3B 58 E2 5F 46 5C 43 DA BF 04 0D"),
-            new("r40f", "6E A8 5E C6 9D 44 9C 45 D9 31 ED C5 D1 5B C7 BD 04 0A"),
-            new("r410", "6B 74 8E 46 00 00 4A BB C7 ED DA 45 14 B8 2F BE 04 0F"),
-            new("r411", "C5 D9 64 C5 00 00 5E BB F7 7F F7 C5 A9 99 F9 BD 04 10")
+            new("0400", "E9 F9 95 46 00 00 0C BB A1 FA D2 C5 3F 80 00 00 DB 0F"),
+            new("0405", "C6 F0 02 C6 09 C0 DA C5 7F 97 FF 45 4D BA 1B C0 04 06"),
+            new("0406", "28 3F C1 C5 02 20 4B C6 C7 CE 07 46 2E C5 BC 3F 04 05"),
+            new("040A", "0E A4 D8 46 DD FF F9 44 4B 80 06 46 DA 6F 68 BF 04 06"),
+            new("040B", "AE EE 7D 45 39 09 7A 45 9E 1A B5 46 48 8C B6 3F 04 0A"),
+            new("040C", "B5 D9 1A C6 66 09 7A 45 12 D1 A9 45 C0 3C FA BB 04 0A"),
+            new("040D", "47 A4 22 C4 A8 D6 07 C5 9A B3 5E 46 EF 06 C1 BF 04 11"),
+            new("040E", "F5 B1 FA 45 00 00 C6 3B 58 E2 5F 46 5C 43 DA BF 04 0D"),
+            new("040F", "6E A8 5E C6 9D 44 9C 45 D9 31 ED C5 D1 5B C7 BD 04 0A"),
+            new("0410", "6B 74 8E 46 00 00 4A BB C7 ED DA 45 14 B8 2F BE 04 0F"),
+            new("0411", "C5 D9 64 C5 00 00 5E BB F7 7F F7 C5 A9 99 F9 BD 04 10")
         ];
 
         private static readonly List<Option> OptionsBuscaSt5 =
         [
-            new("r500", "4F F3 95 46 60 1B 24 42 1C 00 D3 C5 3F 80 00 00 EB C2"),
-            new("r503", "70 BD 92 C5 E1 B8 80 C4 91 33 BA C5 3F 80 00 00 00 F0"),
-            new("r508", "D6 7C 61 46 2E CE 2B C6 BE 52 00 C8 3F 80 00 00 DB 0F"),
-            new("r51d", "00 30 2C 46 00 00 02 45 00 40 35 C6 54 7A 68 BF 05 1D"),
-            new("r51e", "74 2B 25 C7 39 B6 F1 44 2D BB 37 47 1D EA E9 3F 03 31"),
-            new("r501", "9D 80 2B C7 58 9A 16 C2 73 45 66 C6 D7 A3 00 40 05 02"),
-            new("r502", "D7 8F 9B C5 00 80 04 C6 CE 35 4D 47 1E 52 1E C0 05 01"),
-            new("r504", "35 25 8E 47 AF DA 0B C5 75 59 12 C7 3A F1 9C BF 05 06"),
-            new("r505", "AF CB 19 47 93 17 48 45 11 55 D0 C6 CF 7C C0 BF 05 04"),
-            new("r506", "14 7B 5C C6 B0 8E 29 45 C0 6A 03 47 74 1A 33 40 05 04"),
-            new("r507", "10 F6 13 46 68 97 17 42 81 B7 3D C4 8B 3F 13 C0 05 05"),
-            new("r509", "47 41 B7 43 D0 25 CD C1 6B 43 7A C3 0C 01 1A BE 05 0A"),
-            new("r50a", "44 EE CC 47 6A 80 A7 C4 1B 9F 9C C6 86 A7 39 40 05 09"),
-            new("r50b", "D0 87 5B 47 3E 0C F4 C6 A9 DB 2C C8 02 CE B8 BF 05 08"),
-            new("r50c", "19 47 AB 47 F8 DF AB 45 D5 9D 2B 47 86 A5 CC BF 05 10"),
-            new("r50d", "0A AA 9F 46 FA BF 5A 45 01 04 0D 47 44 F0 44 C0 05 0F"),
-            new("r50e", "9F B3 47 C2 F5 BF 5A 45 AD EB 13 C4 24 A1 96 3E 05 0F"),
-            new("r50f", "20 B9 3F 46 80 BB 41 C0 C2 9D 06 C7 38 9E 24 BE 05 0D"),
-            new("r510", "92 B4 19 47 F4 BF 5A 45 21 E4 26 46 14 47 9E BF 05 0F"),
-            new("r512", "56 1D 80 C7 FC FF F9 C4 B5 A9 4D C6 58 39 07 40 05 13"),
-            new("r513", "5F CC 5C 46 E0 4B 08 C7 F3 09 FB C6 70 DC FF BD 05 12"),
-            new("r514", "14 BD 0C 47 00 00 44 BB 32 FE 1E C6 BE 9E F5 BF 05 13"),
-            new("r515", "4B 4D 00 C3 00 00 9C BA 20 B7 F3 C5 80 60 10 BE 05 16"),
-            new("r516", "62 C5 3D C6 00 00 BC 3B BD 58 A4 C5 E7 F5 40 40 05 15"),
-            new("r517", "2F 5B 15 47 F4 5F 9F C5 4F 7F B6 46 78 B6 47 C0 05 16"),
-            new("r518", "82 67 C3 46 16 1D CF 45 0A 7E 68 C6 6D 5B 35 C0 05 19"),
-            new("r519", "AB FD D3 46 A0 3D CC 45 8C 41 4D C6 B0 A0 81 3F 05 18"),
-            new("r51a", "42 4F BD 46 AC DE 55 46 7C 8E 8F C7 3E 92 79 3F 05 19"),
-            new("r51b", "7C 72 C0 C5 DF 57 A4 45 29 FD C4 46 16 2B 95 3F 05 1C"),
-            new("r51c", "52 60 D1 C5 0D D9 A3 45 24 38 B7 46 68 C3 3C 40 05 1B")
+            new("0500", "4F F3 95 46 60 1B 24 42 1C 00 D3 C5 3F 80 00 00 EB C2"),
+            new("0501", "9D 80 2B C7 58 9A 16 C2 73 45 66 C6 D7 A3 00 40 05 02"),
+            new("0502", "D7 8F 9B C5 00 80 04 C6 CE 35 4D 47 1E 52 1E C0 05 01"),
+            new("0503", "70 BD 92 C5 E1 B8 80 C4 91 33 BA C5 3F 80 00 00 00 F0"),
+            new("0504", "35 25 8E 47 AF DA 0B C5 75 59 12 C7 3A F1 9C BF 05 06"),
+            new("0505", "AF CB 19 47 93 17 48 45 11 55 D0 C6 CF 7C C0 BF 05 04"),
+            new("0506", "14 7B 5C C6 B0 8E 29 45 C0 6A 03 47 74 1A 33 40 05 04"),
+            new("0507", "10 F6 13 46 68 97 17 42 81 B7 3D C4 8B 3F 13 C0 05 05"),
+            new("0508", "D6 7C 61 46 2E CE 2B C6 BE 52 00 C8 3F 80 00 00 DB 0F"),
+            new("0509", "47 41 B7 43 D0 25 CD C1 6B 43 7A C3 0C 01 1A BE 05 0A"),
+            new("050A", "44 EE CC 47 6A 80 A7 C4 1B 9F 9C C6 86 A7 39 40 05 09"),
+            new("050B", "D0 87 5B 47 3E 0C F4 C6 A9 DB 2C C8 02 CE B8 BF 05 08"),
+            new("050C", "19 47 AB 47 F8 DF AB 45 D5 9D 2B 47 86 A5 CC BF 05 10"),
+            new("050D", "0A AA 9F 46 FA BF 5A 45 01 04 0D 47 44 F0 44 C0 05 0F"),
+            new("050E", "9F B3 47 C2 F5 BF 5A 45 AD EB 13 C4 24 A1 96 3E 05 0F"),
+            new("050F", "20 B9 3F 46 80 BB 41 C0 C2 9D 06 C7 38 9E 24 BE 05 0D"),
+            new("0510", "92 B4 19 47 F4 BF 5A 45 21 E4 26 46 14 47 9E BF 05 0F"),
+            new("0512", "56 1D 80 C7 FC FF F9 C4 B5 A9 4D C6 58 39 07 40 05 13"),
+            new("0513", "5F CC 5C 46 E0 4B 08 C7 F3 09 FB C6 70 DC FF BD 05 12"),
+            new("0514", "14 BD 0C 47 00 00 44 BB 32 FE 1E C6 BE 9E F5 BF 05 13"),
+            new("0515", "4B 4D 00 C3 00 00 9C BA 20 B7 F3 C5 80 60 10 BE 05 16"),
+            new("0516", "62 C5 3D C6 00 00 BC 3B BD 58 A4 C5 E7 F5 40 40 05 15"),
+            new("0517", "2F 5B 15 47 F4 5F 9F C5 4F 7F B6 46 78 B6 47 C0 05 16"),
+            new("0518", "82 67 C3 46 16 1D CF 45 0A 7E 68 C6 6D 5B 35 C0 05 19"),
+            new("0519", "AB FD D3 46 A0 3D CC 45 8C 41 4D C6 B0 A0 81 3F 05 18"),
+            new("051A", "42 4F BD 46 AC DE 55 46 7C 8E 8F C7 3E 92 79 3F 05 19"),
+            new("051B", "7C 72 C0 C5 DF 57 A4 45 29 FD C4 46 16 2B 95 3F 05 1C"),
+            new("051C", "52 60 D1 C5 0D D9 A3 45 24 38 B7 46 68 C3 3C 40 05 1B"),
+            new("051D", "00 30 2C 46 00 00 02 45 00 40 35 C6 54 7A 68 BF 05 1D"),
+            new("051E", "74 2B 25 C7 39 B6 F1 44 2D BB 37 47 1D EA E9 3F 03 31")
         ];
-
-        private static List<Option> OptionsBuscaAtual;
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern IntPtr OpenProcess(uint dwDesiredAccess, bool bInheritHandle, int dwProcessId);
@@ -834,14 +831,16 @@ namespace Tptre4
                 lblStatus.Text = "Erro ao abrir. Abra a ferramenta no modo administrador!";
                 return;
             }
-            // Ler o número da fase para selecionar o grupo de busca correto
-            byte[] stageBuf = new byte[2];
-            ReadProcessMemory(hProc, new IntPtr(StageNumberAddress), stageBuf, 2, out _);
-            ushort stageNum = BitConverter.ToUInt16(stageBuf, 0);
-            int stageGroup = (stageNum >> 8) & 0xFF;
+            // Identificar o número da fase atual para injetar no AEV do cenário
+            byte[] stageBuf = new byte[4];
+            ReadProcessMemory(hProc, new IntPtr(StageNumberAddress), stageBuf, 4, out _);
+            uint stageNum = BitConverter.ToUInt32(stageBuf, 0);
+            string stageLabel = stageNum.ToString("X4");
+            int stageGroup = (int)((stageNum >> 8) & 0xFF);
+            List<Option> listaBusca;
             if (stageGroup >= 1 && stageGroup <= 5)
             {
-                 OptionsBuscaAtual = stageGroup switch
+                listaBusca = stageGroup switch
                 {
                     1 => OptionsBuscaSt1,
                     2 => OptionsBuscaSt2,
@@ -852,141 +851,41 @@ namespace Tptre4
             }
             else
             {
-                OptionsBuscaAtual = OptionsBuscaSt1;
+                listaBusca = OptionsBuscaSt1;
             }
-            AcBuilt = false;
-            // Procura um padrão de bytes na memória do jogo para localizar o AEV do cenário e retornar o endereço encontrado
-            lblStatus.Text = "Injetando no AEV do cenário...";
+
+            // Busca direta: encontrar o Option cujo Label seja igual ao stageLabel
+            Option opt = listaBusca.FirstOrDefault(o => o.Label.Equals(stageLabel, StringComparison.OrdinalIgnoreCase));
+            if (opt == null)
+            {
+                lblStatus.Text = "Cenário " + stageLabel + " não está na lista de busca!";
+                CloseHandle(hProc);
+                return;
+            }
+
+            // Buscar apenas o padrão desse cenário na memória
+            lblStatus.Text = "Buscando cenário " + stageLabel + " na memória...";
             lblStatus.Refresh();
-            IntPtr foundAddr = SearchMemoryAll(hProc);
+            IntPtr foundAddr = SearchPatternDirect(hProc, opt.Values);
             CloseHandle(hProc);
             if (foundAddr != IntPtr.Zero)
             {
                 txtAddress.Text = "0x" + foundAddr.ToInt64().ToString("X");
-                lblStatus.Text = "Feito! Se não aparecer nada, clique em Injetar e depois em Teleport!";
+                lblStatus.Text = "Feito! Cenário " + stageLabel + " encontrado. Clique em Teleport!";
             }
             else
             {
-                lblStatus.Text = "Padrão não encontrado na memória!";
+                lblStatus.Text = "Padrão do cenário " + stageLabel + " não encontrado na memória!";
             }
         }
-
-        // Aho-Corasick automaton built once over the DEDUPLICATED option patterns.
-        private static int[][] AcGoto;
-        private static int[] AcFail;
-        private static List<int>[] AcOut;
-        private static int[] AcPatLen;
-        private static List<int>[] UniqueToOptions;
-        private static bool AcBuilt = false;
-        private static readonly Lock AcLock = new();
 
         private const int MEM_PRIVATE = 0x20000;
-
-        private static void BuildAc()
-        {
-            if (AcBuilt) return;
-            lock (AcLock)
-            {
-                if (AcBuilt) return;
-
-                // Remover padrões de bytes idênticos duplicados
-                var uniqueNeedles = new List<byte[]>();
-                var uniqueToOpts = new List<List<int>>();
-                var keyToUnique = new Dictionary<string, int>();
-                for (int pi = 0; pi < OptionsBuscaAtual.Count; pi++)
-                {
-                    string key = BitConverter.ToString(OptionsBuscaAtual[pi].Values);
-                    if (!keyToUnique.TryGetValue(key, out int ui))
-                    {
-                        ui = uniqueNeedles.Count;
-                        keyToUnique[key] = ui;
-                        uniqueNeedles.Add(OptionsBuscaAtual[pi].Values);
-                        uniqueToOpts.Add([]);
-                    }
-                    uniqueToOpts[ui].Add(pi);
-                }
-
-                int ucount = uniqueNeedles.Count;
-
-                // build trie
-                var next = new List<int[]>();
-                var fail = new List<int>();
-                var outs = new List<List<int>>();
-                next.Add(new int[256]);
-                for (int b = 0; b < 256; b++) next[0][b] = -1;
-                fail.Add(0);
-                outs.Add([]);
-
-                for (int ui = 0; ui < ucount; ui++)
-                {
-                    byte[] nd = uniqueNeedles[ui];
-                    int state = 0;
-                    for (int k = 0; k < nd.Length; k++)
-                    {
-                        int c = nd[k];
-                        if (next[state][c] == -1)
-                        {
-                            next[state][c] = next.Count;
-                            next.Add(new int[256]);
-                            for (int b = 0; b < 256; b++) next[^1][b] = -1;
-                            fail.Add(0);
-                            outs.Add([]);
-                        }
-                        state = next[state][c];
-                    }
-                    outs[state].Add(ui);
-                }
-
-                // failure links
-                var queue = new Queue<int>();
-                for (int c = 0; c < 256; c++)
-                {
-                    if (next[0][c] != -1)
-                    {
-                        int v = next[0][c];
-                        fail[v] = 0;
-                        queue.Enqueue(v);
-                    }
-                    else
-                    {
-                        next[0][c] = 0;
-                    }
-                }
-                while (queue.Count > 0)
-                {
-                    int u = queue.Dequeue();
-                    for (int c = 0; c < 256; c++)
-                    {
-                        int v = next[u][c];
-                        if (v != -1)
-                        {
-                            fail[v] = next[fail[u]][c];
-                            if (outs[fail[v]].Count > 0)
-                                outs[v].AddRange(outs[fail[v]]);
-                            queue.Enqueue(v);
-                        }
-                        else
-                        {
-                            next[u][c] = next[fail[u]][c];
-                        }
-                    }
-                }
-                AcGoto = [.. next];
-                AcFail = [.. fail];
-                AcOut = [.. outs];
-                AcPatLen = new int[ucount];
-                for (int i = 0; i < ucount; i++) AcPatLen[i] = uniqueNeedles[i].Length;
-                UniqueToOptions = [.. uniqueToOpts];
-                AcBuilt = true;
-            }
-        }
-
         private static bool IsReadableProtect(uint protect) => protect == 0x02 || protect == 0x04 || protect == 0x20 || protect == 0x40 || protect == 0x80;
 
         // Collect committed, readable regions
-        private static List<Tuple<long,long>> CollectRegions(IntPtr hProc, int mode)
+        private static List<Tuple<long, long>> CollectRegions(IntPtr hProc, int mode)
         {
-            var regions = new List<Tuple<long,long>>();
+            var regions = new List<Tuple<long, long>>();
             long current = 0;
             int mbiSize = Marshal.SizeOf<MEMORY_BASIC_INFORMATION>();
             while (true)
@@ -1010,107 +909,52 @@ namespace Tptre4
             return regions;
         }
 
-        // Scan a set of regions in parallel, aggregate first occurrence per option
-        private static Tuple<bool,int> ScanRegions(IntPtr hProc, List<Tuple<long,long>> regions, bool[] found, IntPtr[] foundAddr)
+        // Busca direta de um único padrão de bytes na memória
+        private static IntPtr SearchPatternDirect(IntPtr hProc, byte[] pattern)
         {
-            bool anyFound = false;
-            int remaining = 0;
-            for (int i = 0; i < found.Length; i++) if (!found[i]) remaining++;
-            object lockObj = new();
-            bool allFound = false;
+            // Primeira passagem: regiões MEM_PRIVATE (rápido)
+            IntPtr found = ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 1));
+            if (found != IntPtr.Zero) return found;
 
-            Parallel.ForEach(regions, (reg, state) =>
+            // Fallback: regiões não-privadas
+            return ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 2));
+        }
+
+        private static IntPtr ScanPatternInRegions(IntPtr hProc, byte[] pattern, List<Tuple<long, long>> regions)
+        {
+            foreach (var reg in regions)
             {
-                if (allFound) { state.Stop(); return; }
                 long baseAddr = reg.Item1;
                 long regionSize = reg.Item2;
                 long offset = 0;
-                var seenUnique = new bool[UniqueToOptions.Length];
                 while (offset < regionSize)
                 {
-                    if (allFound) return;
                     int chunk = (int)Math.Min(4 * 1024 * 1024, regionSize - offset);
                     byte[] buf = new byte[chunk];
                     if (!(ReadProcessMemory(hProc, new IntPtr(baseAddr + offset), buf, chunk, out int read) && read > 0))
                     {
-                        chunk = (int)Math.Min(1024 * 1024, regionSize - offset);
-                        if (chunk <= 0) { offset += (int)(regionSize - offset); continue; }
-                        buf = new byte[chunk];
-                        if (!(ReadProcessMemory(hProc, new IntPtr(baseAddr + offset), buf, chunk, out read) && read > 0))
-                        {
-                            offset += chunk;
-                            continue;
-                        }
+                        offset += chunk;
+                        continue;
                     }
                     if (read <= 0) { offset += chunk; continue; }
+
+                    // Busca simples de padrão no buffer lido
+                    for (int i = 0; i <= read - pattern.Length; i++)
                     {
-                        int st = 0;
-                        for (int i = 0; i < read; i++)
+                        bool match = true;
+                        for (int j = 0; j < pattern.Length; j++)
                         {
-                            if (allFound) return;
-                            st = AcGoto[st][buf[i]];
-                            if (AcOut[st].Count > 0)
+                            if (buf[i + j] != pattern[j])
                             {
-                                foreach (int ui in AcOut[st])
-                                {
-                                    if (seenUnique[ui]) continue;
-                                    seenUnique[ui] = true;
-                                    int plen = AcPatLen[ui];
-                                    long candAddr = baseAddr + offset + i - plen + 1;
-                                    lock (lockObj)
-                                    {
-                                        foreach (int pi in UniqueToOptions[ui])
-                                        {
-                                            if (!found[pi])
-                                            {
-                                                found[pi] = true;
-                                                foundAddr[pi] = new IntPtr(candAddr);
-                                                remaining--;
-                                                anyFound = true;
-                                                if (remaining <= 0) allFound = true;
-                                            }
-                                            else
-                                            {
-                                                if (candAddr < foundAddr[pi].ToInt64())
-                                                    foundAddr[pi] = new IntPtr(candAddr);
-                                            }
-                                        }
-                                    }
-                                }
+                                match = false;
+                                break;
                             }
                         }
+                        if (match)
+                            return new IntPtr(baseAddr + offset + i);
                     }
                     offset += chunk;
                 }
-            });
-            return Tuple.Create(anyFound, remaining);
-        }
-
-        private static IntPtr SearchMemoryAll(IntPtr hProc)
-        {
-            BuildAc();
-            int n = OptionsBuscaAtual.Count;
-            IntPtr[] foundAddr = new IntPtr[n];
-            bool[] found = new bool[n];
-
-            // First pass: only MEM_PRIVATE regions (fast path)
-            var privateRegions = CollectRegions(hProc, 1);
-            var r1 = ScanRegions(hProc, privateRegions, found, foundAddr);
-            bool anyFound = r1.Item1;
-            _ = r1.Item2;
-
-            // Fallback: if highest-priority option not found, scan non-private regions
-            if (!found[0])
-            {
-                var otherRegions = CollectRegions(hProc, 2);
-                var r2 = ScanRegions(hProc, otherRegions, found, foundAddr);
-                _ = anyFound || r2.Item1;
-                _ = r2.Item2;
-            }
-
-            for (int i = 0; i < n; i++)
-            {
-                if (found[i]) return foundAddr[i];
             }
             return IntPtr.Zero;
         }
