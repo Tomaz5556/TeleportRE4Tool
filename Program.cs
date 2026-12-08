@@ -912,11 +912,10 @@ namespace Tptre4
         // Busca direta de um único padrão de bytes na memória
         private static IntPtr SearchPatternDirect(IntPtr hProc, byte[] pattern)
         {
-            // Primeira passagem: regiões MEM_PRIVATE (rápido)
+            // Primeira passagem: regiões MEM_PRIVATE mais rapidas de acessar
             IntPtr found = ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 1));
             if (found != IntPtr.Zero) return found;
-
-            // Fallback: regiões não-privadas
+            // Fallback: regiões não-privadas mais lentas de acessar
             return ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 2));
         }
 
