@@ -33,15 +33,15 @@ namespace Tptre4
         private readonly Button btnCancelar;
         private readonly Label lblStatus;
 
+        private bool _isInjected;
+        private string _lastInjectedStageLabel;
+        private long _lastInjectedAddr;
         private byte[] _origOne;
         private byte[] _origFF4;
         private byte[] _origFF32;
         private byte[] _origOne2;
         private byte[] _origTeleport;
         private byte[] _origZeros;
-        private bool _isInjected;
-        private string _lastInjectedStageLabel;
-        private long _lastInjectedAddr;
 
         private static readonly List<Option> OptionsTeleport =
         [
@@ -423,7 +423,7 @@ namespace Tptre4
             new("0222", "3E B0 DB 43 B8 FF 15 44 58 6F 31 C7 A8 88 5F BD 02 10"),
             new("0223", "99 B2 99 44 00 00 72 BB 1B 14 B9 C5 33 B3 22 3F 02 20"),
             new("0224", "1B 5B 0B 46 D4 41 BC 42 57 A5 DA C6 CC 4F FE BF 02 23"),
-            new("0225", "2E 2B 5B C5 FE 3F 9C 45 B5 41 A9 46 07 0C 44 40 02 26"),
+            new("0225", "7A D0 56 47 E6 7F BB 44 EB F4 82 C6 3F 80 00 00 1C 34"),
             new("0226", "F0 1B 36 46 E8 05 7A 42 B1 65 CD C2 EA 54 DC BF 02 27"),
             new("0227", "57 9E 75 C1 FE E7 80 45 35 D1 74 46 EE D0 40 40 02 28"),
             new("0228", "64 27 53 43 FB 4B 1A 47 03 43 8F 46 88 A6 60 3D 02 27"),
@@ -619,7 +619,7 @@ namespace Tptre4
 
             var buttonPanel = new Panel
             {
-                Width = 290,
+                Width = 190,
                 Height = 36,
                 Top = 40
             };
@@ -740,18 +740,18 @@ namespace Tptre4
             Option optBusca = listaBusca.FirstOrDefault(o => o.Label.Equals(stageLabel, StringComparison.OrdinalIgnoreCase));
             if (optBusca == null)
             {
-                lblStatus.Text = "Cenário " + stageLabel + " não está na lista de busca!";
+                lblStatus.Text = stageLabel + " não está na lista de busca!";
                 CloseHandle(hProc);
                 return;
             }
 
             // Buscar o padrão do cenário na memória
-            lblStatus.Text = "Buscando cenário na memória...";
+            lblStatus.Text = "Buscando o cenário na memória...";
             lblStatus.Refresh();
             IntPtr foundAddr = SearchPatternDirect(hProc, optBusca.Values);
             if (foundAddr == IntPtr.Zero)
             {
-                lblStatus.Text = "Padrão do cenário " + stageLabel + " não encontrado na memória!";
+                lblStatus.Text = "Coordenadas de " + stageLabel + " não encontradas na memória!";
                 CloseHandle(hProc);
                 return;
             }
@@ -797,7 +797,7 @@ namespace Tptre4
                     _lastInjectedAddr = foundAddr.ToInt64();
                     addrParaTeleport = foundAddr.ToInt64();
                     txtAddress.Text = "0x" + foundAddr.ToInt64().ToString("X");
-                    lblStatus.Text = "Injeção feita para " + stageLabel + ". Teleport para " + optTeleport.Label;
+                    lblStatus.Text = "Feito! Valores inseridos no " + stageLabel + " ! Teleport para " + optTeleport.Label + " !";
                 }
                 else
                 {
@@ -809,7 +809,7 @@ namespace Tptre4
             else
             {
                 addrParaTeleport = _lastInjectedAddr;
-                lblStatus.Text = "Já está injetado! Cenário " + stageLabel + " indo para " + optTeleport.Label;
+                lblStatus.Text = "O teleport já está pronto para " + stageLabel + " ir para " + optTeleport.Label + " !";
             }
             // Injetar os valores do cenário selecionado da lista
             IntPtr addr = new(addrParaTeleport);
