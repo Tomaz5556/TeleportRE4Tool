@@ -740,7 +740,7 @@ namespace Tptre4
             Option optBusca = listaBusca.FirstOrDefault(o => o.Label.Equals(stageLabel, StringComparison.OrdinalIgnoreCase));
             if (optBusca == null)
             {
-                lblStatus.Text = stageLabel + " não está na lista de busca!";
+                lblStatus.Text = "O cenário não está na lista de busca!";
                 CloseHandle(hProc);
                 return;
             }
@@ -751,7 +751,7 @@ namespace Tptre4
             IntPtr foundAddr = SearchPatternDirect(hProc, optBusca.Values);
             if (foundAddr == IntPtr.Zero)
             {
-                lblStatus.Text = "Coordenadas de " + stageLabel + " não encontradas na memória!";
+                lblStatus.Text = "Coordenadas do cenário não encontradas na memória!";
                 CloseHandle(hProc);
                 return;
             }
@@ -797,7 +797,7 @@ namespace Tptre4
                     _lastInjectedAddr = foundAddr.ToInt64();
                     addrParaTeleport = foundAddr.ToInt64();
                     txtAddress.Text = "0x" + foundAddr.ToInt64().ToString("X");
-                    lblStatus.Text = "Feito! Valores inseridos no " + stageLabel + " ! Teleport para " + optTeleport.Label + " !";
+                    lblStatus.Text = "Feito! Teleport para " + optTeleport.Label + " !";
                 }
                 else
                 {
@@ -809,7 +809,7 @@ namespace Tptre4
             else
             {
                 addrParaTeleport = _lastInjectedAddr;
-                lblStatus.Text = "O teleport já está pronto para " + stageLabel + " ir para " + optTeleport.Label + " !";
+                lblStatus.Text = "O teleport já está pronto para " + optTeleport.Label + " !";
             }
             // Injetar os valores do cenário selecionado da lista
             IntPtr addr = new(addrParaTeleport);
