@@ -108,6 +108,7 @@ namespace Tptre4
             new("r10f >> r11e", "F6 1D 77 47 E0 13 CD C1 A0 EB DF 46 9B C2 90 BF 01 1E"),
             new("r11c >> r11e", "47 41 B7 43 D0 25 CD C1 6B 43 7A C3 0C 01 1A BE 01 1E"),
             new("r10f >> r11f", "00 40 F1 45 00 00 7F C4 00 F0 25 C6 DE 7E BC 3F 01 1F"),
+            new("r*** >> r120", "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 20"),
             new("r10f >> r200", "E6 DB BC C2 E0 9B 10 41 FA F0 43 C3 E4 A8 B6 3F 02 00"),
             new("r202 >> r200", "C1 64 B1 47 22 FC 77 46 3B 67 86 C7 0E 7D DD BF 02 00"),
             new("r203 >> r201", "6C 14 FB C2 00 00 8E BB 7A 49 DF 44 50 57 3F 40 02 01"),
@@ -199,6 +200,7 @@ namespace Tptre4
             new("r215 >> r229", "27 23 0F C5 5A 64 77 C6 17 06 6F 46 9B 09 EA 3F 02 29"),
             new("r221 >> r229", "79 55 96 46 8A 3A 01 C6 13 95 71 C7 43 E7 CF BF 02 29"),
             new("r228 >> r22a", "CE 07 4E C2 00 2C 49 47 63 AD 8E C6 82 D5 40 40 02 2A"),
+            new("r*** >> r22b", "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 2B"),
             new("r204 >> r22c", "A6 62 E5 C3 00 00 8E BB BE 5F 77 43 C4 8A 47 40 02 2C"),
             new("r211 >> r22c", "0B 6E 25 C2 00 00 36 BB A5 9A 68 C2 CC 6B 35 40 02 2C"),
             new("r220 >> r22c", "6A E4 1C C3 00 00 F0 BA E4 66 FA 41 00 00 40 40 02 2C"),
@@ -332,6 +334,7 @@ namespace Tptre4
             new("r510 >> r50f", "92 B4 19 47 F4 BF 5A 45 21 E4 26 46 14 47 9E BF 05 0F"),
             new("r50c >> r510", "19 47 AB 47 F8 DF AB 45 D5 9D 2B 47 86 A5 CC BF 05 10"),
             new("r50f >> r510", "9A 3B 21 47 F7 BF 5A 45 0D E3 CC 46 28 F2 BB 3F 05 10"),
+            new("r*** >> r511", "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 11"),
             new("r50c >> r512", "B5 57 59 C7 5B 44 1E C7 E9 94 41 C5 D2 47 3C 40 05 12"),
             new("r513 >> r512", "5F CC 5C 46 E0 4B 08 C7 F3 09 FB C6 70 DC FF BD 05 12"),
             new("r512 >> r513", "56 1D 80 C7 FC FF F9 C4 B5 A9 4D C6 58 39 07 40 05 13"),
@@ -351,7 +354,10 @@ namespace Tptre4
             new("r51c >> r51b", "52 60 D1 C5 0D D9 A3 45 24 38 B7 46 68 C3 3C 40 05 1B"),
             new("r51b >> r51c", "7C 72 C0 C5 DF 57 A4 45 29 FD C4 46 16 2B 95 3F 05 1C"),
             new("r51c >> r51d", "E6 1A 2C 46 66 9F 01 45 41 B7 34 C6 C6 32 68 BF 05 1D"),
-            new("r51d >> r51e", "00 20 91 C6 00 1E B6 46 00 20 21 47 00 00 6E BF 05 1E")
+            new("r51d >> r51e", "00 20 91 C6 00 1E B6 46 00 20 21 47 00 00 6E BF 05 1E"),
+            new("r*** >> r530", "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 30"),
+            new("r*** >> r533", "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 33"),
+            new("r*** >> r534", "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 34")
         ];
 
         private static readonly List<Option> OptionsBuscaSt1 =
@@ -469,7 +475,6 @@ namespace Tptre4
             new("0329", "D2 46 76 C6 20 41 40 45 4D F7 62 45 2C 44 BC 3F 03 27"),
             new("0330", "98 94 1B 46 52 BD 76 C5 69 4F 54 46 FB 70 48 40 03 29"),
             new("0331", "A7 27 39 C6 9C EA F1 44 71 5C 93 C5 B0 C0 14 40 03 30"),
-            new("0332", "74 2B 25 C7 39 B6 F1 44 2D BB 37 47 1D EA E9 3F 03 31"), // Não tem como corrigir esse
             new("0333", "D9 EB 24 C9 2E 13 CD C6 67 83 0E C9 3F 80 00 00 00 00"),
             new("0334", "5E 56 FA 45 00 00 4A BB 2E D0 8D C5 69 2F E1 BE 03 15")
         ];
@@ -477,6 +482,8 @@ namespace Tptre4
         private static readonly List<Option> OptionsBuscaSt4 =
         [
             new("0400", "E9 F9 95 46 00 00 0C BB A1 FA D2 C5 3F 80 00 00 DB 0F"),
+            new("0403", "10 DF 15 47 FF B2 53 46 DF 1C B0 46 3F 80 00 00 DC 0F"),
+            new("0404", "55 99 F1 C5 00 00 B2 3B DC 9A C4 C6 3F 80 00 00 DC 0F"),
             new("0405", "C6 F0 02 C6 09 C0 DA C5 7F 97 FF 45 4D BA 1B C0 04 06"),
             new("0406", "28 3F C1 C5 02 20 4B C6 C7 CE 07 46 2E C5 BC 3F 04 05"),
             new("040A", "0E A4 D8 46 DD FF F9 44 4B 80 06 46 DA 6F 68 BF 04 06"),
@@ -696,7 +703,7 @@ namespace Tptre4
             return true;
         }
 
-        private void BtnTeleport_Click(object sender, EventArgs e)
+        private async void BtnTeleport_Click(object sender, EventArgs e)
         {
             if (listBox.SelectedIndex < 0)
             {
@@ -740,7 +747,7 @@ namespace Tptre4
             Option optBusca = listaBusca.FirstOrDefault(o => o.Label.Equals(stageLabel, StringComparison.OrdinalIgnoreCase));
             if (optBusca == null)
             {
-                lblStatus.Text = "O cenário não está na lista de busca!";
+                lblStatus.Text = "O cenário não funciona o Teleport! Tente em outro cenário!";
                 CloseHandle(hProc);
                 return;
             }
@@ -748,10 +755,12 @@ namespace Tptre4
             // Buscar o padrão do cenário na memória
             lblStatus.Text = "Buscando o cenário na memória...";
             lblStatus.Refresh();
-            IntPtr foundAddr = SearchPatternDirect(hProc, optBusca.Values);
+
+            IntPtr foundAddr = await Task.Run(() => SearchPatternDirect(hProc, optBusca.Values));
+
             if (foundAddr == IntPtr.Zero)
             {
-                lblStatus.Text = "Coordenadas do cenário não encontradas na memória!";
+                lblStatus.Text = "Coordenadas do cenário não encontradas na memória! Reinicie a fase e tente novamente!";
                 CloseHandle(hProc);
                 return;
             }
