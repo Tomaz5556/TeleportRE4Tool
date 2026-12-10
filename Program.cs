@@ -23,6 +23,7 @@ namespace Tptre4
         private const int OffFF4 = -88;
         private const int OffFF32 = -76;
         private const int OffOne2 = -43;
+        private const int OffOne3 = -40;
         private const int OffZeros = 19;
         private const long StageNumberAddress = 0x03404B5C;
 
@@ -36,11 +37,11 @@ namespace Tptre4
         private bool _cenarioNaoFuncionaTeleport;
         private string _ultimoStageLabelLido;
         private long _lastInjectedAddr;
-        private int _lastTeleportItemIndex = -1;
         private byte[] _origOne;
         private byte[] _origFF4;
         private byte[] _origFF32;
         private byte[] _origOne2;
+        private byte[] _origOne3;
         private byte[] _origTeleport;
         private byte[] _origZeros;
 
@@ -741,115 +742,102 @@ namespace Tptre4
                 return;
             }
 
-            // Se clicou no mesmo item da lista estando na mesma fase, não injeta nada
-            if (_lastTeleportItemIndex == listBox.SelectedIndex && !faseMudou)
+            long addrParaTeleport = 0;
+
+            int stageGroup = (int)((stageNum >> 8) & 0xFF);
+            List<Option> listaBusca;
+            if (stageGroup >= 1 && stageGroup <= 5)
             {
-                lblStatus.Text = "Teleport já indo para " + optTeleport.Label + " ! Se não funcionar, clique em Cancelar e depois em Teleport!";
+                listaBusca = stageGroup switch
+                {
+                    1 => OptionsBuscaSt1,
+                    2 => OptionsBuscaSt2,
+                    3 => OptionsBuscaSt3,
+                    4 => OptionsBuscaSt4,
+                    5 => OptionsBuscaSt5,
+                    _ => OptionsBuscaSt1
+                };
+            }
+            else
+            {
+                listaBusca = OptionsBuscaSt1;
+            }
+
+            // Buscar o cenário atual na lista de busca pelo label
+            Option optBusca = listaBusca.FirstOrDefault(o => o.Label.Equals(stageLabelAtual, StringComparison.OrdinalIgnoreCase));
+            if (optBusca == null)
+            {
+                _cenarioNaoFuncionaTeleport = true;
+                lblStatus.Text = "O cenário não funciona o Teleport! Tente em outro cenário!";
                 CloseHandle(hProc);
                 return;
             }
 
-            long addrParaTeleport = _lastInjectedAddr;
+            lblStatus.Text = "Buscando o cenário na memória...";
+            lblStatus.Refresh();
 
-            if (faseMudou)
+            IntPtr foundAddr = await Task.Run(() => SearchPatternDirect(hProc, optBusca.Values));
+
+            if (foundAddr == IntPtr.Zero)
             {
-                int stageGroup = (int)((stageNum >> 8) & 0xFF);
-                List<Option> listaBusca;
-                if (stageGroup >= 1 && stageGroup <= 5)
-                {
-                    listaBusca = stageGroup switch
-                    {
-                        1 => OptionsBuscaSt1,
-                        2 => OptionsBuscaSt2,
-                        3 => OptionsBuscaSt3,
-                        4 => OptionsBuscaSt4,
-                        5 => OptionsBuscaSt5,
-                        _ => OptionsBuscaSt1
-                    };
-                }
-                else
-                {
-                    listaBusca = OptionsBuscaSt1;
-                }
+                lblStatus.Text = "Coordenadas do cenário não encontradas na memória! Reinicie a fase e tente novamente!";
+                CloseHandle(hProc);
+                return;
+            }
 
-                // Buscar o cenário atual na lista de busca pelo label
-                Option optBusca = listaBusca.FirstOrDefault(o => o.Label.Equals(stageLabelAtual, StringComparison.OrdinalIgnoreCase));
-                if (optBusca == null)
-                {
-                    _cenarioNaoFuncionaTeleport = true;
-                    lblStatus.Text = "O cenário não funciona o Teleport! Tente em outro cenário!";
-                    CloseHandle(hProc);
-                    return;
-                }
+            // Backup dos valores originais do AEV para serem restaurados quando o teleport for cancelado
+            _origOne = new byte[2];
+            _origFF4 = new byte[4];
+            _origFF32 = new byte[32];
+            _origOne2 = new byte[2];
+            _origOne3 = new byte[2];
+            _origTeleport = new byte[optBusca.Values.Length];
+            _origZeros = new byte[14];
+            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne), _origOne, 2, out _);
+            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF4), _origFF4, 4, out _);
+            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF32), _origFF32, 32, out _);
+            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne2), _origOne2, 2, out _);
+            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne3), _origOne3, 2, out _);
+            ReadProcessMemory(hProc, foundAddr, _origTeleport, optBusca.Values.Length, out _);
+            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffZeros), _origZeros, 14, out _);
 
-                lblStatus.Text = "Buscando o cenário na memória...";
-                lblStatus.Refresh();
+            // Valores para serem injetados no AEV dos cenários
+            byte[] ffone = new byte[2]; for (int i = 0; i < 2; i++) ffone[i] = 0x01;
+            byte[] ff4 = new byte[4]; for (int i = 0; i < 4; i++) ff4[i] = 0xFF;
+            byte[] ff32 = new byte[32]; for (int i = 0; i < 32; i++) ff32[i] = 0xFF;
+            byte[] ffone2 = new byte[2]; for (int i = 0; i < 2; i++) ffone2[i] = 0x01;
+            byte[] ffone3 = new byte[2]; for (int i = 0; i < 2; i++) ffone3[i] = 0x01;
+            byte[] ffzeros = new byte[14]; for (int i = 0; i < 14; i++) ffzeros[i] = 0x00;
 
-                IntPtr foundAddr = await Task.Run(() => SearchPatternDirect(hProc, optBusca.Values));
+            bool okBusca = WriteProcessMemory(hProc, foundAddr, optBusca.Values, optBusca.Values.Length, out _);
+            bool ok0 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne), ffone, ffone.Length, out _);
+            bool ok1 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF4), ff4, ff4.Length, out _);
+            bool ok2 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF32), ff32, ff32.Length, out _);
+            bool ok3 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne2), ffone2, ffone2.Length, out _);
+            bool ok4 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne3), ffone3, ffone3.Length, out _);
+            bool okpos = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffZeros), ffzeros, ffzeros.Length, out _);
 
-                if (foundAddr == IntPtr.Zero)
-                {
-                    lblStatus.Text = "Coordenadas do cenário não encontradas na memória! Reinicie a fase e tente novamente!";
-                    CloseHandle(hProc);
-                    return;
-                }
-
-                // Backup dos valores originais do AEV para serem restaurados quando o teleport for cancelado
-                _origOne = new byte[2];
-                _origFF4 = new byte[4];
-                _origFF32 = new byte[32];
-                _origOne2 = new byte[2];
-                _origTeleport = new byte[optBusca.Values.Length];
-                _origZeros = new byte[14];
-                ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne), _origOne, 2, out _);
-                ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF4), _origFF4, 4, out _);
-                ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF32), _origFF32, 32, out _);
-                ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne2), _origOne2, 2, out _);
-                ReadProcessMemory(hProc, foundAddr, _origTeleport, optBusca.Values.Length, out _);
-                ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffZeros), _origZeros, 14, out _);
-
-                // Valores para serem injetados no AEV dos cenários
-                byte[] ffone = new byte[2]; for (int i = 0; i < 2; i++) ffone[i] = 0x01;
-                byte[] ff4 = new byte[4]; for (int i = 0; i < 4; i++) ff4[i] = 0xFF;
-                byte[] ff32 = new byte[32]; for (int i = 0; i < 32; i++) ff32[i] = 0xFF;
-                byte[] ffone2 = new byte[2]; for (int i = 0; i < 2; i++) ffone2[i] = 0x01;
-                byte[] ffzeros = new byte[14]; for (int i = 0; i < 14; i++) ffzeros[i] = 0x00;
-
-                bool okBusca = WriteProcessMemory(hProc, foundAddr, optBusca.Values, optBusca.Values.Length, out _);
-                bool ok0 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne), ffone, ffone.Length, out _);
-                bool ok1 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF4), ff4, ff4.Length, out _);
-                bool ok2 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF32), ff32, ff32.Length, out _);
-                bool ok3 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne2), ffone2, ffone2.Length, out _);
-                bool okpos = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffZeros), ffzeros, ffzeros.Length, out _);
-
-                if (okBusca && ok0 && ok1 && ok2 && ok3 && okpos)
-                {
-                    _cenarioNaoFuncionaTeleport = false;
-                    _lastInjectedAddr = foundAddr.ToInt64();
-                    addrParaTeleport = foundAddr.ToInt64();
-                    txtAddress.Text = "0x" + foundAddr.ToInt64().ToString("X");
-                }
-                else
-                {
-                    lblStatus.Text = "Injeção falhou!";
-                    CloseHandle(hProc);
-                    return;
-                }
+            if (okBusca && ok0 && ok1 && ok2 && ok3 && ok4 && okpos)
+            {
+                _cenarioNaoFuncionaTeleport = false;
+                _lastInjectedAddr = foundAddr.ToInt64();
+                addrParaTeleport = foundAddr.ToInt64();
+                txtAddress.Text = "0x" + foundAddr.ToInt64().ToString("X");
             }
             else
             {
-                addrParaTeleport = _lastInjectedAddr;
-                txtAddress.Text = "0x" + _lastInjectedAddr.ToString("X");
+                lblStatus.Text = "Injeção falhou!";
+                CloseHandle(hProc);
+                return;
             }
             // Injetar os valores do cenário selecionado da lista
             IntPtr addr = new(addrParaTeleport);
             bool ok = WriteProcessMemory(hProc, addr, optTeleport.Values, optTeleport.Values.Length, out _);
             CloseHandle(hProc);
-            _lastTeleportItemIndex = listBox.SelectedIndex;
 
             if (ok)
             {
-                lblStatus.Text = "Feito! Teleport para " + optTeleport.Label + " ! Se não funcionar, clique em Cancelar e depois em Teleport!";
+                lblStatus.Text = "Feito! Teleport para " + optTeleport.Label + " !";
             }
             else
             {
@@ -898,26 +886,28 @@ namespace Tptre4
             byte[] restore4 = _origFF4 ?? (new byte[4]);
             byte[] restore32 = _origFF32 ?? (new byte[32]);
             byte[] restoreOne2 = _origOne2 ?? (new byte[2]);
+            byte[] restoreOne3 = _origOne3 ?? (new byte[2]);
             byte[] restore18 = _origTeleport ?? (new byte[18]);
             byte[] restoreZeros = _origZeros ?? (new byte[14]);
             bool ok0 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne), restoreOne, restoreOne.Length, out _);
             bool ok1 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), restore4, restore4.Length, out _);
             bool ok2 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), restore32, restore32.Length, out _);
             bool ok3 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne2), restoreOne2, restoreOne2.Length, out _);
-            bool ok4 = WriteProcessMemory(hProc, addr, restore18, restore18.Length, out _);
+            bool ok4 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne3), restoreOne3, restoreOne3.Length, out _);
+            bool ok5 = WriteProcessMemory(hProc, addr, restore18, restore18.Length, out _);
             bool okpos = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffZeros), restoreZeros, restoreZeros.Length, out _);
             CloseHandle(hProc);
-            if (ok0 && ok1 && ok2 && ok3 && ok4 && okpos)
+            if (ok0 && ok1 && ok2 && ok3 && ok4 && ok5 && okpos)
             {
                 lblStatus.Text = "Teleport cancelado!";
                 _cenarioNaoFuncionaTeleport = false;
                 _ultimoStageLabelLido = null;
                 _lastInjectedAddr = 0;
-                _lastTeleportItemIndex = -1;
                 _origOne = null;
                 _origFF4 = null;
                 _origFF32 = null;
                 _origOne2 = null;
+                _origOne3 = null;
                 _origTeleport = null;
                 _origZeros = null;
             }
@@ -960,11 +950,22 @@ namespace Tptre4
         // Busca direta de um único padrão de bytes na memória
         private static IntPtr SearchPatternDirect(IntPtr hProc, byte[] pattern)
         {
-            // Primeira passagem: regiões MEM_PRIVATE mais rapidas de acessar
-            IntPtr found = ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 1));
-            if (found != IntPtr.Zero) return found;
-            // Fallback: regiões não-privadas mais lentas de acessar
-            return ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 2));
+            // Tentar até 3 vezes para encontrar as coordenadas do cenário na memória
+            for (int tentativa = 1; tentativa <= 3; tentativa++)
+            {
+                // Primeira passagem: regiões MEM_PRIVATE mais rápidas de acessar
+                IntPtr found = ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 1));
+                if (found != IntPtr.Zero) return found;
+
+                // Fallback: regiões não-privadas mais lentas de acessar
+                found = ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 2));
+                if (found != IntPtr.Zero) return found;
+
+                // Se não encontrou, aguardar um pouco antes de tentar novamente
+                if (tentativa < 3)
+                    Thread.Sleep(100);
+            }
+            return IntPtr.Zero;
         }
 
         private static IntPtr ScanPatternInRegions(IntPtr hProc, byte[] pattern, List<Tuple<long, long>> regions)
