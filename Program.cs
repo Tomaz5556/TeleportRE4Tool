@@ -36,6 +36,7 @@ namespace Tptre4
         private bool _isInjected;
         private string _lastInjectedStageLabel;
         private long _lastInjectedAddr;
+        private int _lastTeleportItemIndex = -1;
         private byte[] _origOne;
         private byte[] _origFF4;
         private byte[] _origFF32;
@@ -712,6 +713,13 @@ namespace Tptre4
             }
             Option optTeleport = OptionsTeleport[listBox.SelectedIndex];
 
+            // Se clicou no mesmo item da lista, não injeta nada
+            if (_lastTeleportItemIndex == listBox.SelectedIndex)
+            {
+                lblStatus.Text = "O teleport já está pronto para " + optTeleport.Label + " !";
+                return;
+            }
+
             if (!TryGetGameProcessId(out int pid))
                 return;
             IntPtr hProc = OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_INFORMATION, false, pid);
@@ -824,6 +832,7 @@ namespace Tptre4
             IntPtr addr = new(addrParaTeleport);
             bool ok = WriteProcessMemory(hProc, addr, optTeleport.Values, optTeleport.Values.Length, out _);
             CloseHandle(hProc);
+            _lastTeleportItemIndex = listBox.SelectedIndex;
         }
 
         private void BtnCancelar_Click(object sender, EventArgs e)
@@ -866,6 +875,7 @@ namespace Tptre4
                 _isInjected = false;
                 _lastInjectedStageLabel = null;
                 _lastInjectedAddr = 0;
+                _lastTeleportItemIndex = -1;
                 _origOne = null;
                 _origFF4 = null;
                 _origFF32 = null;
