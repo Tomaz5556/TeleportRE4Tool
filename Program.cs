@@ -34,6 +34,7 @@ namespace Tptre4
         private readonly Label lblStatus;
 
         private bool _isInjected;
+        private bool _cenarioNaoFuncionaTeleport;
         private string _lastInjectedStageLabel;
         private long _lastInjectedAddr;
         private int _lastTeleportItemIndex = -1;
@@ -729,57 +730,58 @@ namespace Tptre4
                 lblStatus.Text = "Erro ao abrir. Abra a ferramenta no modo administrador!";
                 return;
             }
-            // Identificar o número da fase atual para injetar no AEV do cenário
-            byte[] stageBuf = new byte[4];
-            ReadProcessMemory(hProc, new IntPtr(StageNumberAddress), stageBuf, 4, out _);
-            uint stageNum = BitConverter.ToUInt32(stageBuf, 0);
-            string stageLabel = stageNum.ToString("X4");
-            int stageGroup = (int)((stageNum >> 8) & 0xFF);
-            List<Option> listaBusca;
-            if (stageGroup >= 1 && stageGroup <= 5)
-            {
-                listaBusca = stageGroup switch
-                {
-                    1 => OptionsBuscaSt1,
-                    2 => OptionsBuscaSt2,
-                    3 => OptionsBuscaSt3,
-                    4 => OptionsBuscaSt4,
-                    _ => OptionsBuscaSt5
-                };
-            }
-            else
-            {
-                listaBusca = OptionsBuscaSt1;
-            }
 
-            // Buscar o cenário atual na lista de busca pelo label
-            Option optBusca = listaBusca.FirstOrDefault(o => o.Label.Equals(stageLabel, StringComparison.OrdinalIgnoreCase));
-            if (optBusca == null)
-            {
-                lblStatus.Text = "O cenário não funciona o Teleport! Tente em outro cenário!";
-                CloseHandle(hProc);
-                return;
-            }
-
-            // Buscar o padrão do cenário na memória
-            lblStatus.Text = "Buscando o cenário na memória...";
-            lblStatus.Refresh();
-
-            IntPtr foundAddr = await Task.Run(() => SearchPatternDirect(hProc, optBusca.Values));
-
-            if (foundAddr == IntPtr.Zero)
-            {
-                lblStatus.Text = "Coordenadas do cenário não encontradas na memória! Reinicie a fase e tente novamente!";
-                CloseHandle(hProc);
-                return;
-            }
-
-            // Injetar apenas se for um cenário diferente
-            bool precisaInjetar = !_isInjected || _lastInjectedStageLabel != stageLabel;
-            long addrParaTeleport = foundAddr.ToInt64();
+            long addrParaTeleport;
+            bool precisaInjetar = !_isInjected || _lastInjectedAddr == 0;
 
             if (precisaInjetar)
             {
+                // Identificar o número da fase atual para injetar no AEV do cenário
+                byte[] stageBuf = new byte[4];
+                ReadProcessMemory(hProc, new IntPtr(StageNumberAddress), stageBuf, 4, out _);
+                uint stageNum = BitConverter.ToUInt32(stageBuf, 0);
+                string stageLabel = stageNum.ToString("X4");
+                int stageGroup = (int)((stageNum >> 8) & 0xFF);
+                List<Option> listaBusca;
+                if (stageGroup >= 1 && stageGroup <= 5)
+                {
+                    listaBusca = stageGroup switch
+                    {
+                        1 => OptionsBuscaSt1,
+                        2 => OptionsBuscaSt2,
+                        3 => OptionsBuscaSt3,
+                        4 => OptionsBuscaSt4,
+                        _ => OptionsBuscaSt5
+                    };
+                }
+                else
+                {
+                    listaBusca = OptionsBuscaSt1;
+                }
+
+                // Buscar o cenário atual na lista de busca pelo label
+                Option optBusca = listaBusca.FirstOrDefault(o => o.Label.Equals(stageLabel, StringComparison.OrdinalIgnoreCase));
+                if (optBusca == null)
+                {
+                    _cenarioNaoFuncionaTeleport = true;
+                    lblStatus.Text = "O cenário não funciona o Teleport! Tente em outro cenário!";
+                    CloseHandle(hProc);
+                    return;
+                }
+
+                // Buscar o padrão do cenário na memória
+                lblStatus.Text = "Buscando o cenário na memória...";
+                lblStatus.Refresh();
+
+                IntPtr foundAddr = await Task.Run(() => SearchPatternDirect(hProc, optBusca.Values));
+
+                if (foundAddr == IntPtr.Zero)
+                {
+                    lblStatus.Text = "Coordenadas do cenário não encontradas na memória! Reinicie a fase e tente novamente!";
+                    CloseHandle(hProc);
+                    return;
+                }
+
                 // Backup dos valores originais do AEV para serem restaurados quando o teleport for cancelado
                 _origOne = new byte[2];
                 _origFF4 = new byte[4];
@@ -811,11 +813,11 @@ namespace Tptre4
                 if (okBusca && ok0 && ok1 && ok2 && ok3 && okpos)
                 {
                     _isInjected = true;
+                    _cenarioNaoFuncionaTeleport = false;
                     _lastInjectedStageLabel = stageLabel;
                     _lastInjectedAddr = foundAddr.ToInt64();
                     addrParaTeleport = foundAddr.ToInt64();
                     txtAddress.Text = "0x" + foundAddr.ToInt64().ToString("X");
-                    lblStatus.Text = "Feito! Teleport para " + optTeleport.Label + " ! Se não funcionar, clique em Cancelar e depois em Teleport!";
                 }
                 else
                 {
@@ -827,13 +829,22 @@ namespace Tptre4
             else
             {
                 addrParaTeleport = _lastInjectedAddr;
-                lblStatus.Text = "Teleport já indo para " + optTeleport.Label + " ! Se não funcionar, clique em Cancelar e depois em Teleport!";
+                txtAddress.Text = "0x" + _lastInjectedAddr.ToString("X");
             }
             // Injetar os valores do cenário selecionado da lista
             IntPtr addr = new(addrParaTeleport);
             bool ok = WriteProcessMemory(hProc, addr, optTeleport.Values, optTeleport.Values.Length, out _);
             CloseHandle(hProc);
             _lastTeleportItemIndex = listBox.SelectedIndex;
+
+            if (ok)
+            {
+                lblStatus.Text = "Feito! Teleport para " + optTeleport.Label + " ! Se não funcionar, clique em Cancelar e depois em Teleport!";
+            }
+            else
+            {
+                lblStatus.Text = "Teleport falhou!";
+            }
         }
 
         private void BtnCancelar_Click(object sender, EventArgs e)
@@ -841,6 +852,11 @@ namespace Tptre4
             if (listBox.SelectedIndex < 0)
             {
                 lblStatus.Text = "Não é possível cancelar o Teleport já que nenhum cenário foi selecionado!";
+                return;
+            }
+            if (_cenarioNaoFuncionaTeleport)
+            {
+                lblStatus.Text = "Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!";
                 return;
             }
 
@@ -878,8 +894,9 @@ namespace Tptre4
             CloseHandle(hProc);
             if (ok0 && ok1 && ok2 && ok3 && ok4 && okpos)
             {
-                lblStatus.Text = "Teleport cancelado!";
+                lblStatus.Text = "Teleport cancelado! Se não funcionar, reinicie a fase e tente novamente!";
                 _isInjected = false;
+                _cenarioNaoFuncionaTeleport = false;
                 _lastInjectedStageLabel = null;
                 _lastInjectedAddr = 0;
                 _lastTeleportItemIndex = -1;
