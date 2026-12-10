@@ -669,7 +669,8 @@ namespace Tptre4
                 Left = 0,
                 Top = 80,
                 Width = panel.ClientSize.Width,
-                TextAlign = ContentAlignment.MiddleCenter
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Consolas", 9)
             };
             panel.Controls.Add(lblStatus);
 
@@ -708,7 +709,7 @@ namespace Tptre4
         {
             if (listBox.SelectedIndex < 0)
             {
-                lblStatus.Text = "Nenhum cenário selecionado!";
+                lblStatus.Text = "Nenhum cenário foi selecionado!";
                 return;
             }
             Option optTeleport = OptionsTeleport[listBox.SelectedIndex];
@@ -716,7 +717,7 @@ namespace Tptre4
             // Se clicou no mesmo item da lista, não injeta nada
             if (_lastTeleportItemIndex == listBox.SelectedIndex)
             {
-                lblStatus.Text = "O teleport já está pronto para " + optTeleport.Label + " !";
+                lblStatus.Text = "Teleport já indo para " + optTeleport.Label + " ! Se não funcionar, clique em Cancelar e depois em Teleport!";
                 return;
             }
 
@@ -814,7 +815,7 @@ namespace Tptre4
                     _lastInjectedAddr = foundAddr.ToInt64();
                     addrParaTeleport = foundAddr.ToInt64();
                     txtAddress.Text = "0x" + foundAddr.ToInt64().ToString("X");
-                    lblStatus.Text = "Feito! Teleport para " + optTeleport.Label + " !";
+                    lblStatus.Text = "Feito! Teleport para " + optTeleport.Label + " ! Se não funcionar, clique em Cancelar e depois em Teleport!";
                 }
                 else
                 {
@@ -826,7 +827,7 @@ namespace Tptre4
             else
             {
                 addrParaTeleport = _lastInjectedAddr;
-                lblStatus.Text = "O teleport já está pronto para " + optTeleport.Label + " !";
+                lblStatus.Text = "Teleport já indo para " + optTeleport.Label + " ! Se não funcionar, clique em Cancelar e depois em Teleport!";
             }
             // Injetar os valores do cenário selecionado da lista
             IntPtr addr = new(addrParaTeleport);
@@ -837,6 +838,12 @@ namespace Tptre4
 
         private void BtnCancelar_Click(object sender, EventArgs e)
         {
+            if (listBox.SelectedIndex < 0)
+            {
+                lblStatus.Text = "Não é possível cancelar o Teleport já que nenhum cenário foi selecionado!";
+                return;
+            }
+
             if (!TryGetGameProcessId(out int pid))
                 return;
             IntPtr addr;
@@ -885,7 +892,7 @@ namespace Tptre4
             }
             else
             {
-                lblStatus.Text = "Erro ao cancelar!";
+                lblStatus.Text = "Erro ao cancelar! Reinicie a fase e tente novamente!";
             }
         }
 
