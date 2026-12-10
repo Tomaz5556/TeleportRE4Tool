@@ -127,7 +127,7 @@ namespace Tptre4
             new("r22c >> r204", "DA EF 05 C6 00 00 5E BB D6 ED E8 C6 50 48 0C BE 02 04"),
             new("r204 >> r205", "BE 65 7F C4 49 BD 79 45 A9 F5 2E 44 DD 1D AE 3F 02 05"),
             new("r204 >> r205 (Em cima)", "82 31 F3 45 51 2F 1C 46 A7 35 28 47 C8 D9 D6 3F 02 05"),
-            new("r20d >> r206", "35 5F 1C 46 F8 FF F9 45 12 E9 83 C5 90 51 E0 BF 02 06"),
+            new("r20d >> r206 (Em cima)", "35 5F 1C 46 F8 FF F9 45 12 E9 83 C5 90 51 E0 BF 02 06"),
             new("r20f >> r206", "D6 43 27 C6 08 00 FA 45 27 83 81 C5 80 61 C0 3F 02 06"),
             new("r210 >> r206", "48 EF 87 42 04 00 FA 45 46 A8 17 C7 08 0E 36 BE 02 06"),
             new("r202 >> r207", "3D 06 02 44 30 7F FD 42 15 6F 43 C2 17 14 37 C0 02 07"),
@@ -409,7 +409,7 @@ namespace Tptre4
             new("020A", "8E A9 9C C7 F1 1F E1 45 B4 69 56 45 50 7F B6 3D 02 09"),
             new("020B", "9F B3 47 C2 F5 BF 5A 45 AD EB 13 C4 24 A1 96 3E 02 0C"),
             new("020C", "20 B9 3F 46 80 BB 41 C0 C2 9D 06 C7 38 9E 24 BE 02 0A"),
-            new("020D", "31 9C 8F C3 D4 13 7A C4 A3 E8 59 46 3F 80 00 00 DC 0F"),
+            new("020D", "41 EB 75 46 00 00 A8 3B 74 75 ED 46 61 EC F3 3F 02 0E"),
             new("020E", "7F F6 52 46 00 00 20 BB 59 6D EE 46 84 01 46 C0 02 0D"),
             new("020F", "92 B4 19 47 F4 BF 5A 45 21 E4 26 46 14 47 9E BF 02 0C"),
             new("0210", "48 EF 87 42 04 00 FA 45 46 A8 17 C7 08 0E 36 BE 02 06"),
@@ -733,6 +733,14 @@ namespace Tptre4
             bool faseMudou = (_ultimoStageLabelLido == null) || (_ultimoStageLabelLido != stageLabelAtual);
             _ultimoStageLabelLido = stageLabelAtual;
 
+            // Se o cenário não funcionou e a fase não mudou, bloquear teleport
+            if (_cenarioNaoFuncionaTeleport && !faseMudou)
+            {
+                lblStatus.Text = "O cenário não funciona o Teleport! Tente em outro cenário!";
+                CloseHandle(hProc);
+                return;
+            }
+
             // Se clicou no mesmo item da lista estando na mesma fase, não injeta nada
             if (_lastTeleportItemIndex == listBox.SelectedIndex && !faseMudou)
             {
@@ -861,6 +869,11 @@ namespace Tptre4
                 lblStatus.Text = "Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!";
                 return;
             }
+            if (_lastInjectedAddr == 0)
+            {
+                lblStatus.Text = "Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!";
+                return;
+            }
 
             if (!TryGetGameProcessId(out int pid))
                 return;
@@ -896,7 +909,7 @@ namespace Tptre4
             CloseHandle(hProc);
             if (ok0 && ok1 && ok2 && ok3 && ok4 && okpos)
             {
-                lblStatus.Text = "Teleport cancelado! Se não funcionar, reinicie a fase e tente novamente!";
+                lblStatus.Text = "Teleport cancelado!";
                 _cenarioNaoFuncionaTeleport = false;
                 _ultimoStageLabelLido = null;
                 _lastInjectedAddr = 0;
