@@ -485,6 +485,7 @@ namespace Tptre4
         private static readonly List<Option> OptionsBuscaSt4 =
         [
             new("0400", "E9 F9 95 46 00 00 0C BB A1 FA D2 C5 3F 80 00 00 DB 0F"),
+            new("0402", "00 00 42 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"),
             new("0403", "10 DF 15 47 FF B2 53 46 DF 1C B0 46 3F 80 00 00 DC 0F"),
             new("0404", "55 99 F1 C5 00 00 B2 3B DC 9A C4 C6 3F 80 00 00 DC 0F"),
             new("0405", "C6 F0 02 C6 09 C0 DA C5 7F 97 FF 45 4D BA 1B C0 04 06"),
@@ -980,6 +981,7 @@ namespace Tptre4
 
         private static IntPtr ScanPatternInRegions(IntPtr hProc, byte[] pattern, List<Tuple<long, long>> regions)
         {
+            int patternLen = pattern.Length;
             foreach (var reg in regions)
             {
                 long baseAddr = reg.Item1;
@@ -987,20 +989,24 @@ namespace Tptre4
                 long offset = 0;
                 while (offset < regionSize)
                 {
-                    int chunk = (int)Math.Min(4 * 1024 * 1024, regionSize - offset);
-                    byte[] buf = new byte[chunk];
-                    if (!(ReadProcessMemory(hProc, new IntPtr(baseAddr + offset), buf, chunk, out int read) && read > 0))
+                    int overlap = patternLen - 1;
+                    int chunkSize = (int)Math.Min(4 * 1024 * 1024 - overlap, regionSize - offset);
+                    if (chunkSize <= 0) chunkSize = 1;
+                    byte[] buf = new byte[chunkSize + overlap];
+                    if (!(ReadProcessMemory(hProc, new IntPtr(baseAddr + offset), buf, buf.Length, out int read) && read > 0))
                     {
-                        offset += chunk;
+                        offset += chunkSize;
                         continue;
                     }
-                    if (read <= 0) { offset += chunk; continue; }
+                    if (read <= 0) { offset += chunkSize; continue; }
 
                     // Busca simples de padrão no buffer lido
-                    for (int i = 0; i <= read - pattern.Length; i++)
+                    int searchLimit = read - patternLen;
+                    if (searchLimit < 0) searchLimit = 0;
+                    for (int i = 0; i <= searchLimit; i++)
                     {
                         bool match = true;
-                        for (int j = 0; j < pattern.Length; j++)
+                        for (int j = 0; j < patternLen; j++)
                         {
                             if (buf[i + j] != pattern[j])
                             {
@@ -1011,7 +1017,7 @@ namespace Tptre4
                         if (match)
                             return new IntPtr(baseAddr + offset + i);
                     }
-                    offset += chunk;
+                    offset += chunkSize;
                 }
             }
             return IntPtr.Zero;
