@@ -10,10 +10,17 @@ namespace Tptre4
         public Option(string label, string hex)
         {
             Label = label;
-            string[] parts = hex.Split([' '], StringSplitOptions.RemoveEmptyEntries);
-            Values = new byte[parts.Length];
-            for (int i = 0; i < parts.Length; i++)
-                Values[i] = Convert.ToByte(parts[i], 16);
+            if (string.IsNullOrWhiteSpace(hex))
+            {
+                Values = Array.Empty<byte>();
+            }
+            else
+            {
+                string[] parts = hex.Split([' '], StringSplitOptions.RemoveEmptyEntries);
+                Values = new byte[parts.Length];
+                for (int i = 0; i < parts.Length; i++)
+                    Values[i] = Convert.ToByte(parts[i], 16);
+            }
         }
     }
 
@@ -48,6 +55,7 @@ namespace Tptre4
 
         private static readonly List<Option> OptionsTeleport =
         [
+            new("===== VILA =====", null),
             new("r101 >> r100", "D8 85 BC 47 64 99 D3 C5 36 61 05 C6 86 EF 64 BF 01 00"),
             new("r100 >> r101", "67 B0 4B C7 40 24 B5 42 8C F8 AF 46 34 CF 07 40 01 01"),
             new("r102 >> r101", "CF 2B 91 46 70 7C 70 44 DF E8 4F 45 CB 70 DF BF 01 01"),
@@ -112,6 +120,7 @@ namespace Tptre4
             new("r11c >> r11e", "47 41 B7 43 D0 25 CD C1 6B 43 7A C3 0C 01 1A BE 01 1E"),
             new("r10f >> r11f", "00 40 F1 45 00 00 7F C4 00 F0 25 C6 DE 7E BC 3F 01 1F"),
             new("r*** >> r120", "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 20"),
+            new("===== CASTELO =====", null),
             new("r10f >> r200", "E6 DB BC C2 E0 9B 10 41 FA F0 43 C3 E4 A8 B6 3F 02 00"),
             new("r202 >> r200", "C1 64 B1 47 22 FC 77 46 3B 67 86 C7 0E 7D DD BF 02 00"),
             new("r203 >> r201", "6C 14 FB C2 00 00 8E BB 7A 49 DF 44 50 57 3F 40 02 01"),
@@ -209,6 +218,7 @@ namespace Tptre4
             new("r220 >> r22c", "6A E4 1C C3 00 00 F0 BA E4 66 FA 41 00 00 40 40 02 2C"),
             new("r305 >> r22c", "5C EE 83 C1 00 00 C8 BA B6 7C AD 43 D6 71 40 40 02 2C"),
             new("r31d >> r22c", "8F 97 35 C2 00 00 AC BB DD 0C 44 43 78 2F 45 40 02 2C"),
+            new("===== ILHA =====", null),
             new("r22a >> r300", "09 66 E2 46 02 D0 84 C6 7A CD 20 C7 70 C3 1B C0 03 00"),
             new("r301 >> r300", "BA 6E BE C5 05 20 4B C6 CE 12 08 46 5A 9B B3 3F 03 00"),
             new("r300 >> r301", "3D 92 02 C6 08 C0 DA C5 23 43 FF 45 6F A4 1A C0 03 01"),
@@ -284,10 +294,12 @@ namespace Tptre4
             new("r331 >> r332", "0B 1B 25 C7 77 0D 77 46 FD B8 36 47 8C 06 AD 3F 03 32"),
             new("r331 >> r333", "60 C1 1D C9 00 B8 46 C6 20 A0 0F C9 00 00 E3 BF 03 33"),
             new("r30f >> r334", "92 F8 B1 46 9C 4A 1E C7 57 27 C6 C6 2B 09 C8 3F 03 34"),
+            new("===== THE MERCENARIES =====", null),
             new("r*** >> r400", "00 C0 41 C6 00 00 21 45 00 D0 F2 46 00 00 1F 40 04 00"),
             new("r*** >> r402", "00 56 A4 46 00 90 3F 45 00 04 CE C6 00 00 C3 BF 04 02"),
             new("r*** >> r403", "00 8C F6 46 00 E8 01 46 00 A7 17 47 00 00 16 40 04 03"),
             new("r*** >> r404", "00 00 20 C4 00 00 00 00 00 48 78 C6 00 00 48 40 04 04"),
+            new("===== ASSIGNMENT ADA =====", null),
             new("r*** >> r405", "00 44 DE 46 00 3C 83 C6 00 40 1C C7 00 00 1F C0 04 05"),
             new("r406 >> r405", "28 3F C1 C5 02 20 4B C6 C7 CE 07 46 2E C5 BC 3F 04 05"),
             new("r405 >> r406", "C6 F0 02 C6 09 C0 DA C5 7F 97 FF 45 4D BA 1B C0 04 06"),
@@ -307,6 +319,7 @@ namespace Tptre4
             new("r40e >> r40d", "F5 B1 FA 45 00 00 C6 3B 58 E2 5F 46 5C 43 DA BF 04 0D"),
             new("r411 >> r40d", "34 DA 06 C6 00 00 83 BB A8 8F E6 C5 8A F9 B2 3F 04 0D"),
             new("r40d >> r40e", "23 74 70 C3 E9 28 78 C5 06 51 D4 46 49 A7 B8 3F 04 0E"),
+            new("===== SEPARATE WAYS =====", null),
             new("r*** >> r500", "00 62 CC 46 00 E0 8A 44 00 60 8B 44 00 00 E8 BF 05 00"),
             new("r500 >> r501", "D8 D6 99 C6 00 00 83 BB 9F 1F 95 C6 99 E8 7C 3F 05 01"),
             new("r502 >> r501", "D7 8F 9B C5 00 80 04 C6 CE 35 4D 47 1E 52 1E C0 05 01"),
@@ -685,7 +698,7 @@ namespace Tptre4
 
             lblStatus = new Label
             {
-                Text = "Escolha um cenário e clique em Teleport. Abra a ferramenta no modo administrador!",
+                Text = "Escolha um cenário e clique em Teleport!",
                 Left = 0,
                 Top = 80,
                 Width = panel.ClientSize.Width,
@@ -750,6 +763,9 @@ namespace Tptre4
                 return;
             }
             Option optTeleport = OptionsTeleport[listBox.SelectedIndex];
+
+            if (optTeleport.Values == null || optTeleport.Values.Length == 0)
+                return;
 
             if (!TryGetGameProcessId(out int pid))
                 return;
@@ -888,6 +904,9 @@ namespace Tptre4
                 ShowStatus("Não é possível cancelar o Teleport já que nenhum cenário foi selecionado!");
                 return;
             }
+            Option optTeleport = OptionsTeleport[listBox.SelectedIndex];
+            if (optTeleport.Values == null || optTeleport.Values.Length == 0)
+                return;
             if (_cenarioNaoFuncionaTeleport || _lastInjectedAddr == 0)
             {
                 ShowStatus("Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!");
