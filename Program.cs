@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 
 namespace Tptre4
@@ -570,7 +570,7 @@ namespace Tptre4
         {
             Text = "Teleport Tool - RE4 2007 - feito por tomazm";
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-            Width = 740;
+            Width = 420;
             Height = 560;
             MaximizeBox = false;
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -581,10 +581,27 @@ namespace Tptre4
                 Dock = DockStyle.Top,
                 Height = 420,
                 Font = new Font("Consolas", 12),
-                BackColor = Color.FromArgb(249, 249, 249)
+                BackColor = Color.FromArgb(249, 249, 249),
+                DrawMode = DrawMode.OwnerDrawFixed,
+                ItemHeight = 22
+            };
+            listBox.DrawItem += (sender, e) =>
+            {
+                if (e.Index < 0)
+                    return;
+
+                e.DrawBackground();
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    listBox.Items[e.Index].ToString(),
+                    e.Font,
+                    e.Bounds,
+                    e.ForeColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                e.DrawFocusRectangle();
             };
             foreach (var o in OptionsTeleport)
-                listBox.Items.Add(o.Label.PadRight(22) + "  " + BitConverter.ToString(o.Values).Replace("-", " "));
+                listBox.Items.Add(o.Label);
             Controls.Add(listBox);
 
             var panel = new Panel
@@ -672,6 +689,9 @@ namespace Tptre4
                 Left = 0,
                 Top = 80,
                 Width = panel.ClientSize.Width,
+                Height = 38,
+                AutoSize = false,
+                Padding = new Padding(8, 0, 8, 0),
                 TextAlign = ContentAlignment.MiddleCenter,
                 Font = new Font("Consolas", 9)
             };
