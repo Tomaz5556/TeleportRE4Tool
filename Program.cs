@@ -33,6 +33,7 @@ namespace Tptre4
         private readonly Button btnTeleport;
         private readonly Button btnCancelar;
         private readonly Label lblStatus;
+        private readonly System.Windows.Forms.Timer statusTimer;
 
         private bool _cenarioNaoFuncionaTeleport;
         private string _ultimoStageLabelLido;
@@ -403,11 +404,11 @@ namespace Tptre4
             new("0203", "E7 8E 18 C6 57 A9 81 45 42 EC 26 C6 F4 D6 8C 3F 02 07"),
             new("0204", "23 18 6C C0 05 E0 2B 46 80 64 CE C7 EC CE E9 3C 02 08"),
             new("0205", "5A 7F 15 46 FD 7F BB 45 66 07 65 C5 C4 DC DF BF 02 04"),
-            new("0206", "FE 65 D1 C6 00 00 BC 3B 91 60 24 43 C0 4E EB 3F 02 0D"),
+            new("0206", "19 47 AB 47 F8 DF AB 45 D5 9D 2B 47 86 A5 CC BF 02 0F"),
             new("0207", "53 12 9F 46 FB 9F 0C 46 26 CD 62 C7 6E 29 D1 BE 02 02"),
             new("0208", "8C 83 21 47 EA FF F9 44 29 4D 79 C7 D8 E5 F5 BC 02 01"),
             new("0209", "ED 65 F8 43 C0 35 39 41 45 F6 CF 42 F6 E6 3D 40 02 0A"),
-            new("020A", "8E A9 9C C7 F1 1F E1 45 B4 69 56 45 50 7F B6 3D 02 09"),
+            new("020A", "0A AA 9F 46 FA BF 5A 45 01 04 0D 47 44 F0 44 C0 02 0C"),
             new("020B", "9F B3 47 C2 F5 BF 5A 45 AD EB 13 C4 24 A1 96 3E 02 0C"),
             new("020C", "20 B9 3F 46 80 BB 41 C0 C2 9D 06 C7 38 9E 24 BE 02 0A"),
             new("020D", "41 EB 75 46 00 00 A8 3B 74 75 ED 46 61 EC F3 3F 02 0E"),
@@ -472,7 +473,7 @@ namespace Tptre4
             new("0320", "F3 E8 5E C6 00 00 80 BB CC EF 99 C6 70 3F B2 BD 03 1C"),
             new("0321", "AB FD D3 46 A0 3D CC 45 8C 41 4D C6 B0 A0 81 3F 03 20"),
             new("0325", "42 4F BD 46 AC DE 55 46 7C 8E 8F C7 3E 92 79 3F 03 21"),
-            new("0326", "AB 0A 26 45 9E 4F 1F 45 83 B6 FF C5 C9 70 D8 3E 03 25"),
+            new("0326", "CB 34 CF C5 E1 57 A4 45 3C 48 C6 46 44 65 DC BD 03 27"),
             new("0327", "52 60 D1 C5 0D D9 A3 45 24 38 B7 46 68 C3 3C 40 03 26"),
             new("0329", "D2 46 76 C6 20 41 40 45 4D F7 62 45 2C 44 BC 3F 03 27"),
             new("0330", "98 94 1B 46 52 BD 76 C5 69 4F 54 46 FB 70 48 40 03 29"),
@@ -675,6 +676,13 @@ namespace Tptre4
             };
             panel.Controls.Add(lblStatus);
 
+            statusTimer = new System.Windows.Forms.Timer { Interval = 2000 };
+            statusTimer.Tick += (sender, e) =>
+            {
+                statusTimer.Stop();
+                lblStatus.Text = string.Empty;
+            };
+
             panel.Resize += (sender, e) =>
             {
                 gameNamePanel.Left = Math.Max(0, (panel.ClientSize.Width - gameNamePanel.Width) / 2);
@@ -685,6 +693,13 @@ namespace Tptre4
             buttonPanel.Left = Math.Max(0, (panel.ClientSize.Width - buttonPanel.Width) / 2);
         }
 
+        private void ShowStatus(string message)
+        {
+            statusTimer.Stop();
+            lblStatus.Text = message;
+            statusTimer.Start();
+        }
+
         private bool TryGetGameProcessId(out int processId)
         {
             processId = 0;
@@ -692,14 +707,14 @@ namespace Tptre4
             string processName = Path.GetFileNameWithoutExtension(executableName);
             if (string.IsNullOrWhiteSpace(processName))
             {
-                lblStatus.Text = "Digite o nome do executável do jogo!";
+                ShowStatus("Digite o nome do executável do jogo!");
                 return false;
             }
 
             Process[] processes = Process.GetProcessesByName(processName);
             if (processes.Length == 0)
             {
-                lblStatus.Text = executableName + " não está em execução!";
+                ShowStatus(executableName + " não está em execução!");
                 return false;
             }
             processId = processes[0].Id;
@@ -710,7 +725,7 @@ namespace Tptre4
         {
             if (listBox.SelectedIndex < 0)
             {
-                lblStatus.Text = "Nenhum cenário foi selecionado!";
+                ShowStatus("Nenhum cenário foi selecionado!");
                 return;
             }
             Option optTeleport = OptionsTeleport[listBox.SelectedIndex];
@@ -720,7 +735,7 @@ namespace Tptre4
             IntPtr hProc = OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_INFORMATION, false, pid);
             if (hProc == IntPtr.Zero)
             {
-                lblStatus.Text = "Erro ao abrir. Abra a ferramenta no modo administrador!";
+                ShowStatus("Erro ao abrir. Abra a ferramenta no modo administrador!");
                 return;
             }
 
@@ -737,7 +752,7 @@ namespace Tptre4
             // Se o cenário não funcionou e a fase não mudou, bloquear teleport
             if (_cenarioNaoFuncionaTeleport && !faseMudou)
             {
-                lblStatus.Text = "O cenário não funciona o Teleport! Tente em outro cenário!";
+                ShowStatus("O cenário não funciona o Teleport! Tente em outro cenário!");
                 CloseHandle(hProc);
                 return;
             }
@@ -768,19 +783,19 @@ namespace Tptre4
             if (optBusca == null)
             {
                 _cenarioNaoFuncionaTeleport = true;
-                lblStatus.Text = "O cenário não funciona o Teleport! Tente em outro cenário!";
+                ShowStatus("O cenário não funciona o Teleport! Tente em outro cenário!");
                 CloseHandle(hProc);
                 return;
             }
 
-            lblStatus.Text = "Buscando o cenário na memória...";
+            ShowStatus("Buscando o cenário na memória...");
             lblStatus.Refresh();
 
             IntPtr foundAddr = await Task.Run(() => SearchPatternDirect(hProc, optBusca.Values));
 
             if (foundAddr == IntPtr.Zero)
             {
-                lblStatus.Text = "Coordenadas do cenário não encontradas na memória! Reinicie a fase e tente novamente!";
+                ShowStatus("Coordenadas do cenário não encontradas na memória! Reinicie a fase e tente novamente!");
                 CloseHandle(hProc);
                 return;
             }
@@ -826,7 +841,7 @@ namespace Tptre4
             }
             else
             {
-                lblStatus.Text = "Injeção falhou!";
+                ShowStatus("Injeção falhou!");
                 CloseHandle(hProc);
                 return;
             }
@@ -837,11 +852,11 @@ namespace Tptre4
 
             if (ok)
             {
-                lblStatus.Text = "Feito! Teleport para " + optTeleport.Label + " !";
+                ShowStatus("Feito! Teleport para " + optTeleport.Label + " !");
             }
             else
             {
-                lblStatus.Text = "Teleport falhou!";
+                ShowStatus("Teleport falhou!");
             }
         }
 
@@ -849,17 +864,12 @@ namespace Tptre4
         {
             if (listBox.SelectedIndex < 0)
             {
-                lblStatus.Text = "Não é possível cancelar o Teleport já que nenhum cenário foi selecionado!";
+                ShowStatus("Não é possível cancelar o Teleport já que nenhum cenário foi selecionado!");
                 return;
             }
-            if (_cenarioNaoFuncionaTeleport)
+            if (_cenarioNaoFuncionaTeleport || _lastInjectedAddr == 0)
             {
-                lblStatus.Text = "Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!";
-                return;
-            }
-            if (_lastInjectedAddr == 0)
-            {
-                lblStatus.Text = "Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!";
+                ShowStatus("Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!");
                 return;
             }
 
@@ -872,13 +882,13 @@ namespace Tptre4
             }
             catch
             {
-                lblStatus.Text = "Endereço inválido!";
+                ShowStatus("Endereço inválido!");
                 return;
             }
             IntPtr hProc = OpenProcess(PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_INFORMATION, false, pid);
             if (hProc == IntPtr.Zero)
             {
-                lblStatus.Text = "Erro ao abrir. Abra a ferramenta no modo administrador!";
+                ShowStatus("Erro ao abrir. Abra a ferramenta no modo administrador!");
                 return;
             }
             // Cancelar o teleport e restaurar os valores originais do AEV do cenário
@@ -899,7 +909,7 @@ namespace Tptre4
             CloseHandle(hProc);
             if (ok0 && ok1 && ok2 && ok3 && ok4 && ok5 && okpos)
             {
-                lblStatus.Text = "Teleport cancelado!";
+                ShowStatus("Teleport cancelado!");
                 _cenarioNaoFuncionaTeleport = false;
                 _ultimoStageLabelLido = null;
                 _lastInjectedAddr = 0;
@@ -913,7 +923,7 @@ namespace Tptre4
             }
             else
             {
-                lblStatus.Text = "Erro ao cancelar! Reinicie a fase e tente novamente!";
+                ShowStatus("Erro ao cancelar! Reinicie a fase e tente novamente!");
             }
         }
 
