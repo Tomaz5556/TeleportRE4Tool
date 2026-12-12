@@ -226,7 +226,7 @@ namespace Tptre4.Forms
                 return;
             }
 
-            // Selecionar a lista de busca pelo grupo de estagio
+            // Selecionar a lista de busca pelo grupo do cenário
             List<Option> listaBusca = TeleportService.SelectBuscaList(stageNum);
 
             // Buscar o cenario atual na lista de busca pelo label
