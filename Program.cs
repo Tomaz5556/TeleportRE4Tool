@@ -12,27 +12,33 @@ namespace Tptre4
             Label = label;
             if (string.IsNullOrWhiteSpace(hex))
             {
-                Values = Array.Empty<byte>();
+                Values = [];
             }
             else
             {
                 string[] parts = hex.Split([' '], StringSplitOptions.RemoveEmptyEntries);
                 Values = new byte[parts.Length];
                 for (int i = 0; i < parts.Length; i++)
+                {
                     Values[i] = Convert.ToByte(parts[i], 16);
+                }
             }
         }
     }
 
     public partial class MainForm : Form
     {
-        private const int OffOne = -91;
-        private const int OffFF4 = -88;
-        private const int OffFF32 = -76;
-        private const int OffOne2 = -43;
-        private const int OffOne3 = -40;
-        private const int OffZeros = 19;
         private const long StageNumberAddress = 0x03404B5C;
+
+        private static readonly (string Name, int Offset, int Length, byte Fill)[] AevFields =
+        [
+            ("One",   -91,  2, 0x01),
+            ("FF4",   -88,  4, 0xFF),
+            ("FF32",  -76, 32, 0xFF),
+            ("One2",  -43,  2, 0x01),
+            ("One3",  -40,  2, 0x01),
+            ("Zeros",  19, 14, 0x00)
+        ];
 
         private readonly ListBox listBox;
         private readonly TextBox txtAddress;
@@ -45,13 +51,8 @@ namespace Tptre4
         private bool _cenarioNaoFuncionaTeleport;
         private string _ultimoStageLabelLido;
         private long _lastInjectedAddr;
-        private byte[] _origOne;
-        private byte[] _origFF4;
-        private byte[] _origFF32;
-        private byte[] _origOne2;
-        private byte[] _origOne3;
+        private byte[][] _origBackups;
         private byte[] _origTeleport;
-        private byte[] _origZeros;
 
         private static readonly List<Option> OptionsTeleport =
         [
@@ -601,8 +602,10 @@ namespace Tptre4
             listBox.DrawItem += (sender, e) =>
             {
                 if (e.Index < 0)
+                {
                     return;
-
+                }
+                    
                 e.DrawBackground();
                 TextRenderer.DrawText(
                     e.Graphics,
@@ -765,10 +768,14 @@ namespace Tptre4
             Option optTeleport = OptionsTeleport[listBox.SelectedIndex];
 
             if (optTeleport.Values == null || optTeleport.Values.Length == 0)
+            {
                 return;
-
+            }
+                
             if (!TryGetGameProcessId(out int pid))
+            {
                 return;
+            }            
             IntPtr hProc = OpenProcess(PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_INFORMATION, false, pid);
             if (hProc == IntPtr.Zero)
             {
@@ -838,38 +845,34 @@ namespace Tptre4
             }
 
             // Backup dos valores originais do AEV para serem restaurados quando o teleport for cancelado
-            _origOne = new byte[2];
-            _origFF4 = new byte[4];
-            _origFF32 = new byte[32];
-            _origOne2 = new byte[2];
-            _origOne3 = new byte[2];
+            _origBackups = new byte[AevFields.Length][];
+            for (int i = 0; i < AevFields.Length; i++)
+            {
+                _origBackups[i] = new byte[AevFields[i].Length];
+            }
+            
             _origTeleport = new byte[optBusca.Values.Length];
-            _origZeros = new byte[14];
-            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne), _origOne, 2, out _);
-            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF4), _origFF4, 4, out _);
-            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF32), _origFF32, 32, out _);
-            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne2), _origOne2, 2, out _);
-            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne3), _origOne3, 2, out _);
             ReadProcessMemory(hProc, foundAddr, _origTeleport, optBusca.Values.Length, out _);
-            ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffZeros), _origZeros, 14, out _);
 
+            for (int i = 0; i < AevFields.Length; i++)
+            {
+                ReadProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + AevFields[i].Offset), _origBackups[i], AevFields[i].Length, out _);
+            }
             // Valores para serem injetados no AEV dos cenários
-            byte[] ffone = new byte[2]; for (int i = 0; i < 2; i++) ffone[i] = 0x01;
-            byte[] ff4 = new byte[4]; for (int i = 0; i < 4; i++) ff4[i] = 0xFF;
-            byte[] ff32 = new byte[32]; for (int i = 0; i < 32; i++) ff32[i] = 0xFF;
-            byte[] ffone2 = new byte[2]; for (int i = 0; i < 2; i++) ffone2[i] = 0x01;
-            byte[] ffone3 = new byte[2]; for (int i = 0; i < 2; i++) ffone3[i] = 0x01;
-            byte[] ffzeros = new byte[14]; for (int i = 0; i < 14; i++) ffzeros[i] = 0x00;
-
             bool okBusca = WriteProcessMemory(hProc, foundAddr, optBusca.Values, optBusca.Values.Length, out _);
-            bool ok0 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne), ffone, ffone.Length, out _);
-            bool ok1 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF4), ff4, ff4.Length, out _);
-            bool ok2 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffFF32), ff32, ff32.Length, out _);
-            bool ok3 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne2), ffone2, ffone2.Length, out _);
-            bool ok4 = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffOne3), ffone3, ffone3.Length, out _);
-            bool okpos = WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + OffZeros), ffzeros, ffzeros.Length, out _);
 
-            if (okBusca && ok0 && ok1 && ok2 && ok3 && ok4 && okpos)
+            bool allOk = okBusca;
+            for (int i = 0; i < AevFields.Length; i++)
+            {
+                byte[] fillBuf = new byte[AevFields[i].Length];
+                for (int j = 0; j < fillBuf.Length; j++)
+                {
+                    fillBuf[j] = AevFields[i].Fill;
+                }
+                allOk &= WriteProcessMemory(hProc, new IntPtr(foundAddr.ToInt64() + AevFields[i].Offset), fillBuf, fillBuf.Length, out _);
+            }
+
+            if (allOk)
             {
                 _cenarioNaoFuncionaTeleport = false;
                 _lastInjectedAddr = foundAddr.ToInt64();
@@ -906,7 +909,10 @@ namespace Tptre4
             }
             Option optTeleport = OptionsTeleport[listBox.SelectedIndex];
             if (optTeleport.Values == null || optTeleport.Values.Length == 0)
+            {
                 return;
+            }
+                
             if (_cenarioNaoFuncionaTeleport || _lastInjectedAddr == 0)
             {
                 ShowStatus("Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!");
@@ -914,7 +920,9 @@ namespace Tptre4
             }
 
             if (!TryGetGameProcessId(out int pid))
+            {
                 return;
+            }
             IntPtr addr;
             try
             {
@@ -932,34 +940,21 @@ namespace Tptre4
                 return;
             }
             // Cancelar o teleport e restaurar os valores originais do AEV do cenário
-            byte[] restoreOne = _origOne ?? (new byte[2]);
-            byte[] restore4 = _origFF4 ?? (new byte[4]);
-            byte[] restore32 = _origFF32 ?? (new byte[32]);
-            byte[] restoreOne2 = _origOne2 ?? (new byte[2]);
-            byte[] restoreOne3 = _origOne3 ?? (new byte[2]);
-            byte[] restore18 = _origTeleport ?? (new byte[18]);
-            byte[] restoreZeros = _origZeros ?? (new byte[14]);
-            bool ok0 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne), restoreOne, restoreOne.Length, out _);
-            bool ok1 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF4), restore4, restore4.Length, out _);
-            bool ok2 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffFF32), restore32, restore32.Length, out _);
-            bool ok3 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne2), restoreOne2, restoreOne2.Length, out _);
-            bool ok4 = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffOne3), restoreOne3, restoreOne3.Length, out _);
-            bool ok5 = WriteProcessMemory(hProc, addr, restore18, restore18.Length, out _);
-            bool okpos = WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + OffZeros), restoreZeros, restoreZeros.Length, out _);
+            bool allOk = true;
+            for (int i = 0; i < AevFields.Length; i++)
+            {
+                allOk &= WriteProcessMemory(hProc, new IntPtr(addr.ToInt64() + AevFields[i].Offset), _origBackups[i], AevFields[i].Length, out _);
+            }
+            allOk &= WriteProcessMemory(hProc, addr, _origTeleport, _origTeleport.Length, out _);
             CloseHandle(hProc);
-            if (ok0 && ok1 && ok2 && ok3 && ok4 && ok5 && okpos)
+            if (allOk)
             {
                 ShowStatus("Teleport cancelado!");
                 _cenarioNaoFuncionaTeleport = false;
                 _ultimoStageLabelLido = null;
                 _lastInjectedAddr = 0;
-                _origOne = null;
-                _origFF4 = null;
-                _origFF32 = null;
-                _origOne2 = null;
-                _origOne3 = null;
+                _origBackups = null;
                 _origTeleport = null;
-                _origZeros = null;
             }
             else
             {
@@ -979,7 +974,10 @@ namespace Tptre4
             while (true)
             {
                 int r = VirtualQueryEx(hProc, new IntPtr(current), out MEMORY_BASIC_INFORMATION mbi, mbiSize);
-                if (r == 0) break;
+                if (r == 0)
+                {
+                    break;
+                }
                 long baseAddr = mbi.BaseAddress.ToInt64();
                 long regionSize = mbi.RegionSize.ToInt64();
                 if (mbi.State == 0x1000 && regionSize > 0 && IsReadableProtect(mbi.Protect))
@@ -987,12 +985,20 @@ namespace Tptre4
                     bool isPrivate = mbi.Type == MEM_PRIVATE;
                     bool include = (mode == 0) || (mode == 1 && isPrivate) || (mode == 2 && !isPrivate);
                     if (include)
+                    {
                         regions.Add(Tuple.Create(baseAddr, regionSize));
+                    }       
                 }
                 long next = baseAddr + regionSize;
-                if (next <= current) break;
+                if (next <= current) 
+                {
+                    break;
+                }
                 current = next;
-                if (current < 0) break;
+                if (current < 0) 
+                {
+                    break;
+                }
             }
             return regions;
         }
@@ -1005,15 +1011,23 @@ namespace Tptre4
             {
                 // Primeira passagem: regiões MEM_PRIVATE mais rápidas de acessar
                 IntPtr found = ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 1));
-                if (found != IntPtr.Zero) return found;
+                if (found != IntPtr.Zero) 
+                {
+                    return found;
+                }
 
                 // Fallback: regiões não-privadas mais lentas de acessar
                 found = ScanPatternInRegions(hProc, pattern, CollectRegions(hProc, 2));
-                if (found != IntPtr.Zero) return found;
+                if (found != IntPtr.Zero) 
+                {
+                    return found;
+                }
 
                 // Se não encontrou, aguardar um pouco antes de tentar novamente
                 if (tentativa < 3)
+                {
                     Thread.Sleep(100);
+                }
             }
             return IntPtr.Zero;
         }
@@ -1030,18 +1044,28 @@ namespace Tptre4
                 {
                     int overlap = patternLen - 1;
                     int chunkSize = (int)Math.Min(4 * 1024 * 1024 - overlap, regionSize - offset);
-                    if (chunkSize <= 0) chunkSize = 1;
+                    if (chunkSize <= 0) 
+                    {
+                        chunkSize = 1;
+                    }
                     byte[] buf = new byte[chunkSize + overlap];
                     if (!(ReadProcessMemory(hProc, new IntPtr(baseAddr + offset), buf, buf.Length, out int read) && read > 0))
                     {
                         offset += chunkSize;
                         continue;
                     }
-                    if (read <= 0) { offset += chunkSize; continue; }
+                    if (read <= 0) 
+                    { 
+                        offset += chunkSize;
+                        continue;
+                    }
 
                     // Busca simples de padrão no buffer lido
                     int searchLimit = read - patternLen;
-                    if (searchLimit < 0) searchLimit = 0;
+                    if (searchLimit < 0) 
+                    {
+                        searchLimit = 0;
+                    }
                     for (int i = 0; i <= searchLimit; i++)
                     {
                         bool match = true;
@@ -1054,7 +1078,9 @@ namespace Tptre4
                             }
                         }
                         if (match)
+                        {
                             return new IntPtr(baseAddr + offset + i);
+                        }
                     }
                     offset += chunkSize;
                 }
