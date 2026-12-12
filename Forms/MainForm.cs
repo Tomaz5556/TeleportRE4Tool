@@ -12,12 +12,7 @@ namespace Tptre4.Forms
         private readonly Button btnCancelar;
         private readonly Label lblStatus;
         private readonly System.Windows.Forms.Timer statusTimer;
-
-        private bool _cenarioNaoFuncionaTeleport;
-        private string _ultimoStageLabelLido;
-        private long _lastInjectedAddr;
-        private byte[][] _origBackups;
-        private byte[] _origTeleport;
+        private readonly TeleportService _teleportService = new();
 
         public MainForm()
         {
@@ -55,7 +50,7 @@ namespace Tptre4.Forms
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
                 e.DrawFocusRectangle();
             };
-            foreach (var o in OptionService.OptionsTeleport)
+            foreach (var o in ScenarioService.OptionsTeleport)
             {
                 listBox.Items.Add(o.Label);
             }
@@ -142,7 +137,7 @@ namespace Tptre4.Forms
 
             lblStatus = new Label
             {
-                Text = "Escolha um cenario e clique em Teleport!",
+                Text = "Escolha um cenário e clique em Teleport!",
                 Left = 0,
                 Top = 80,
                 Width = panel.ClientSize.Width,
@@ -185,11 +180,11 @@ namespace Tptre4.Forms
         {
             if (listBox.SelectedIndex < 0)
             {
-                ShowStatus("Nenhum cenario foi selecionado!");
+                ShowStatus("Nenhum cenário foi selecionado!");
                 return;
             }
 
-            Option optTeleport = OptionService.OptionsTeleport[listBox.SelectedIndex];
+            Option optTeleport = ScenarioService.OptionsTeleport[listBox.SelectedIndex];
 
             if (optTeleport.Values == null || optTeleport.Values.Length == 0)
             {
@@ -200,18 +195,17 @@ namespace Tptre4.Forms
             string processName = Path.GetFileNameWithoutExtension(executableName);
             if (string.IsNullOrWhiteSpace(processName))
             {
-                ShowStatus("Digite o nome do executavel do jogo!");
+                ShowStatus("Digite o nome do executável do jogo!");
                 return;
             }
 
             if (!MemoryService.TryGetGameProcessId(processName, out int pid))
             {
-                ShowStatus(executableName + " nao esta em execucao!");
+                ShowStatus(executableName + " não está em execução!");
                 return;
             }
 
-            IntPtr hProc = MemoryService.Open(
-                PROCESS_ALL_ACCESS, false, pid);
+            IntPtr hProc = MemoryService.Open(MemoryService.ProcessAllAccess, false, pid);
             if (hProc == IntPtr.Zero)
             {
                 ShowStatus("Erro ao abrir. Abra a ferramenta no modo administrador!");
@@ -225,135 +219,66 @@ namespace Tptre4.Forms
             string stageLabelAtual = stageNum.ToString("X4");
 
             // Verificar se a fase mudou em relacao a ultima leitura
-            bool faseMudou = (_ultimoStageLabelLido == null) || (_ultimoStageLabelLido != stageLabelAtual);
-            _ultimoStageLabelLido = stageLabelAtual;
-
-            // Se o cenario nao funcionou e a fase nao mudou, bloquear teleport
-            if (_cenarioNaoFuncionaTeleport && !faseMudou)
+            if (_teleportService.IsBlockedByInvalidStage(stageLabelAtual, out _))
             {
-                ShowStatus("O cenario nao funciona o Teleport! Tente em outro cenario!");
+                ShowStatus("O cenário não funciona o Teleport! Tente em outro cenário!");
                 MemoryService.Close(hProc);
                 return;
             }
 
-            long addrParaTeleport = 0;
-
-            int stageGroup = (int)((stageNum >> 8) & 0xFF);
-            List<Option> listaBusca;
-            if (stageGroup >= 1 && stageGroup <= 5)
-            {
-                listaBusca = stageGroup switch
-                {
-                    1 => OptionService.OptionsBuscaSt1,
-                    2 => OptionService.OptionsBuscaSt2,
-                    3 => OptionService.OptionsBuscaSt3,
-                    4 => OptionService.OptionsBuscaSt4,
-                    5 => OptionService.OptionsBuscaSt5,
-                    _ => OptionService.OptionsBuscaSt1
-                };
-            }
-            else
-            {
-                listaBusca = OptionService.OptionsBuscaSt1;
-            }
+            // Selecionar a lista de busca pelo grupo de estagio
+            List<Option> listaBusca = TeleportService.SelectBuscaList(stageNum);
 
             // Buscar o cenario atual na lista de busca pelo label
-            Option optBusca = listaBusca.FirstOrDefault(o => o.Label.Equals(stageLabelAtual, StringComparison.OrdinalIgnoreCase));
+            Option optBusca = TeleportService.FindBuscaOption(listaBusca, stageLabelAtual);
             if (optBusca == null)
             {
-                _cenarioNaoFuncionaTeleport = true;
-                ShowStatus("O cenario nao funciona o Teleport! Tente em outro cenario!");
+                ShowStatus("O cenário não funciona o Teleport! Tente em outro cenário!");
                 MemoryService.Close(hProc);
                 return;
             }
 
-            ShowStatus("Buscando o cenario na memoria...");
+            ShowStatus("Buscando o cenário na memória...");
             lblStatus.Refresh();
 
-            IntPtr foundAddr = await Task.Run(() => MemoryService.SearchPatternDirect(hProc, optBusca.Values));
+            (bool success, long foundAddr) = await _teleportService.TryInjectAsync(hProc, optTeleport, optBusca);
 
-            if (foundAddr == IntPtr.Zero)
+            if (foundAddr == 0)
             {
-                ShowStatus("Coordenadas do cenario nao encontradas na memoria! Reinicie a fase e tente novamente!");
+                ShowStatus("Coordenadas do cenário não encontradas na memória! Reinicie a fase e tente novamente!");
                 MemoryService.Close(hProc);
                 return;
             }
 
-            // Backup dos valores originais do AEV para serem restaurados quando o teleport for cancelado
-            _origBackups = new byte[MemoryService.AevFields.Length][];
-            for (int i = 0; i < MemoryService.AevFields.Length; i++)
+            if (!success)
             {
-                _origBackups[i] = new byte[MemoryService.AevFields[i].Length];
-            }
-
-            _origTeleport = new byte[optBusca.Values.Length];
-            MemoryService.Read(hProc, foundAddr, _origTeleport, optBusca.Values.Length, out _);
-
-            for (int i = 0; i < MemoryService.AevFields.Length; i++)
-            {
-                MemoryService.Read(hProc, new IntPtr(foundAddr.ToInt64() + MemoryService.AevFields[i].Offset), _origBackups[i], MemoryService.AevFields[i].Length, out _);
-            }
-
-            // Valores para serem injetados no AEV dos cenarios
-            bool okBusca = MemoryService.Write(hProc, foundAddr, optBusca.Values, optBusca.Values.Length, out _);
-
-            bool allOk = okBusca;
-            for (int i = 0; i < MemoryService.AevFields.Length; i++)
-            {
-                byte[] fillBuf = new byte[MemoryService.AevFields[i].Length];
-                for (int j = 0; j < fillBuf.Length; j++)
-                {
-                    fillBuf[j] = MemoryService.AevFields[i].Fill;
-                }
-                allOk &= MemoryService.Write(hProc, new IntPtr(foundAddr.ToInt64() + MemoryService.AevFields[i].Offset), fillBuf, fillBuf.Length, out _);
-            }
-
-            if (allOk)
-            {
-                _cenarioNaoFuncionaTeleport = false;
-                _lastInjectedAddr = foundAddr.ToInt64();
-                addrParaTeleport = foundAddr.ToInt64();
-                txtAddress.Text = "0x" + foundAddr.ToInt64().ToString("X");
-            }
-            else
-            {
-                ShowStatus("Injecao falhou!");
+                ShowStatus("Injeção falhou!");
                 MemoryService.Close(hProc);
                 return;
             }
 
-            // Injetar os valores do cenario selecionado da lista
-            IntPtr addr = new(addrParaTeleport);
-            bool ok = MemoryService.Write(hProc, addr, optTeleport.Values, optTeleport.Values.Length, out _);
+            txtAddress.Text = "0x" + foundAddr.ToString("X");
+            ShowStatus("Feito! Teleport para " + optTeleport.Label + " !");
             MemoryService.Close(hProc);
-
-            if (ok)
-            {
-                ShowStatus("Feito! Teleport para " + optTeleport.Label + " !");
-            }
-            else
-            {
-                ShowStatus("Teleport falhou!");
-            }
         }
 
         private void BtnCancelar_Click(object sender, EventArgs e)
         {
             if (listBox.SelectedIndex < 0)
             {
-                ShowStatus("Nao e possivel cancelar o Teleport ja que nenhum cenario foi selecionado!");
+                ShowStatus("Não é possível cancelar o Teleport já que nenhum cenário foi selecionado!");
                 return;
             }
 
-            Option optTeleport = OptionService.OptionsTeleport[listBox.SelectedIndex];
+            Option optTeleport = ScenarioService.OptionsTeleport[listBox.SelectedIndex];
             if (optTeleport.Values == null || optTeleport.Values.Length == 0)
             {
                 return;
             }
 
-            if (_cenarioNaoFuncionaTeleport || _lastInjectedAddr == 0)
+            if (!_teleportService.HasActiveTeleport)
             {
-                ShowStatus("Nao e possivel cancelar o Teleport ja que o cenario nao funciona o Teleport!");
+                ShowStatus("Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!");
                 return;
             }
 
@@ -361,13 +286,13 @@ namespace Tptre4.Forms
             string processName = Path.GetFileNameWithoutExtension(executableName);
             if (string.IsNullOrWhiteSpace(processName))
             {
-                ShowStatus("Digite o nome do executavel do jogo!");
+                ShowStatus("Digite o nome do executável do jogo!");
                 return;
             }
 
             if (!MemoryService.TryGetGameProcessId(processName, out int pid))
             {
-                ShowStatus(executableName + " nao esta em execucao!");
+                ShowStatus(executableName + " não está em execução!");
                 return;
             }
 
@@ -378,45 +303,28 @@ namespace Tptre4.Forms
             }
             catch
             {
-                ShowStatus("Endereco invalido!");
+                ShowStatus("Endereço inválido!");
                 return;
             }
 
-            IntPtr hProc = MemoryService.Open(PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_INFORMATION, false, pid);
+            IntPtr hProc = MemoryService.Open(MemoryService.ProcessVmWrite | MemoryService.ProcessVmOperation | MemoryService.ProcessQueryInformation, false, pid);
             if (hProc == IntPtr.Zero)
             {
                 ShowStatus("Erro ao abrir. Abra a ferramenta no modo administrador!");
                 return;
             }
 
-            // Cancelar o teleport e restaurar os valores originais do AEV do cenario
-            bool allOk = true;
-            for (int i = 0; i < MemoryService.AevFields.Length; i++)
-            {
-                allOk &= MemoryService.Write(hProc, new IntPtr(addr.ToInt64() + MemoryService.AevFields[i].Offset), _origBackups[i], MemoryService.AevFields[i].Length, out _);
-            }
-            allOk &= MemoryService.Write(hProc, addr, _origTeleport, _origTeleport.Length, out _);
+            bool ok = _teleportService.TryCancel(hProc, addr);
             MemoryService.Close(hProc);
 
-            if (allOk)
+            if (ok)
             {
                 ShowStatus("Teleport cancelado!");
-                _cenarioNaoFuncionaTeleport = false;
-                _ultimoStageLabelLido = null;
-                _lastInjectedAddr = 0;
-                _origBackups = null;
-                _origTeleport = null;
             }
             else
             {
                 ShowStatus("Erro ao cancelar! Reinicie a fase e tente novamente!");
             }
         }
-
-        private const uint PROCESS_VM_READ = 0x0010;
-        private const uint PROCESS_VM_WRITE = 0x0020;
-        private const uint PROCESS_VM_OPERATION = 0x0008;
-        private const uint PROCESS_QUERY_INFORMATION = 0x0400;
-        private const uint PROCESS_ALL_ACCESS = PROCESS_VM_READ | PROCESS_VM_WRITE | PROCESS_VM_OPERATION | PROCESS_QUERY_INFORMATION;
     }
 }

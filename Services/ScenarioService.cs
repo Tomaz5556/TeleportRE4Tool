@@ -1,9 +1,10 @@
+using System.IO;
 using System.Text.Json;
 using Tptre4.Models;
 
 namespace Tptre4.Services
 {
-    public static class OptionService
+    public static class ScenarioService
     {
         private static readonly JsonSerializerOptions SerializerOptions = new()
         {

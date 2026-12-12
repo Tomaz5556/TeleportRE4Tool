@@ -18,6 +18,11 @@ namespace Tptre4.Services
         ];
 
         private const int MEM_PRIVATE = 0x20000;
+        public const uint ProcessVmRead = 0x0010;
+        public const uint ProcessVmWrite = 0x0020;
+        public const uint ProcessVmOperation = 0x0008;
+        public const uint ProcessQueryInformation = 0x0400;
+        public const uint ProcessAllAccess = 0x0010 | 0x0020 | 0x0008 | 0x0400;
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern IntPtr OpenProcess(uint dwDesiredAccess, bool bInheritHandle, int dwProcessId);
@@ -70,7 +75,6 @@ namespace Tptre4.Services
             {
                 return false;
             }
-
             pid = processes[0].Id;
             return true;
         }
