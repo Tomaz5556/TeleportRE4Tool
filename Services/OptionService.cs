@@ -1,0 +1,43 @@
+using System.Text.Json;
+using Tptre4.Models;
+
+namespace Tptre4.Services
+{
+    public static class OptionService
+    {
+        private static readonly JsonSerializerOptions SerializerOptions = new()
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+        public static List<Option> OptionsTeleport { get; } = LoadOptionsFromJson("options-teleport.json");
+        public static List<Option> OptionsBuscaSt1 { get; } = LoadOptionsFromJson("options-busca-st1.json");
+        public static List<Option> OptionsBuscaSt2 { get; } = LoadOptionsFromJson("options-busca-st2.json");
+        public static List<Option> OptionsBuscaSt3 { get; } = LoadOptionsFromJson("options-busca-st3.json");
+        public static List<Option> OptionsBuscaSt4 { get; } = LoadOptionsFromJson("options-busca-st4.json");
+        public static List<Option> OptionsBuscaSt5 { get; } = LoadOptionsFromJson("options-busca-st5.json");
+
+        private static List<Option> LoadOptionsFromJson(string fileName)
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "Data", fileName);
+            string json = File.ReadAllText(path);
+            List<JsonOption> items = JsonSerializer.Deserialize<List<JsonOption>>(json, SerializerOptions);
+
+            List<Option> list = [with(items?.Count ?? 0)];
+            if (items != null)
+            {
+                foreach (JsonOption item in items)
+                {
+                    list.Add(new Option(item.Label ?? string.Empty, item.Values));
+                }
+            }
+            return list;
+        }
+
+        private sealed class JsonOption
+        {
+            public string Label { get; set; }
+            public string Values { get; set; }
+        }
+    }
+}
