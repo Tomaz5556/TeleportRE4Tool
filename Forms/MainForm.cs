@@ -13,6 +13,7 @@ namespace Tptre4.Forms
         private readonly Label lblStatus;
         private readonly System.Windows.Forms.Timer statusTimer;
         private readonly TeleportService _teleportService = new();
+        private bool _teleportCooldownActive;
 
         public MainForm()
         {
@@ -177,6 +178,26 @@ namespace Tptre4.Forms
         }
 
         private async void BtnTeleport_Click(object sender, EventArgs e)
+        {
+            if (_teleportCooldownActive)
+            {
+                return;
+            }
+            _teleportCooldownActive = true;
+            Task cooldown = Task.Delay(TimeSpan.FromSeconds(2));
+
+            try
+            {
+                await TeleportAsync();
+            }
+            finally
+            {
+                await cooldown;
+                _teleportCooldownActive = false;
+            }
+        }
+
+        private async Task TeleportAsync()
         {
             if (listBox.SelectedIndex < 0)
             {
