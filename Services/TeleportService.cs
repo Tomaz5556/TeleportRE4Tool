@@ -1,6 +1,3 @@
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 using Tptre4.Models;
 
 namespace Tptre4.Services

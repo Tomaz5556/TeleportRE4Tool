@@ -180,7 +180,7 @@ namespace Tptre4.Forms
         {
             if (listBox.SelectedIndex < 0)
             {
-                ShowStatus("Nenhum cenário foi selecionado!");
+                ShowStatus(StatusMessages.NenhumSelecionado);
                 return;
             }
 
@@ -195,20 +195,20 @@ namespace Tptre4.Forms
             string processName = Path.GetFileNameWithoutExtension(executableName);
             if (string.IsNullOrWhiteSpace(processName))
             {
-                ShowStatus("Digite o nome do executável do jogo!");
+                ShowStatus(StatusMessages.NomeExecutavel);
                 return;
             }
 
             if (!MemoryService.TryGetGameProcessId(processName, out int pid))
             {
-                ShowStatus(executableName + " não está em execução!");
+                ShowStatus(StatusMessages.NaoEstaExecutando(executableName));
                 return;
             }
 
             IntPtr hProc = MemoryService.Open(MemoryService.ProcessAllAccess, false, pid);
             if (hProc == IntPtr.Zero)
             {
-                ShowStatus("Erro ao abrir. Abra a ferramenta no modo administrador!");
+                ShowStatus(StatusMessages.ErroAbrirAdmin);
                 return;
             }
 
@@ -221,7 +221,7 @@ namespace Tptre4.Forms
             // Verificar se a fase mudou em relacao a ultima leitura
             if (_teleportService.IsBlockedByInvalidStage(stageLabelAtual, out _))
             {
-                ShowStatus("O cenário não funciona o Teleport! Tente em outro cenário!");
+                ShowStatus(StatusMessages.CenarioNaoFunciona);
                 MemoryService.Close(hProc);
                 return;
             }
@@ -233,32 +233,32 @@ namespace Tptre4.Forms
             Option optBusca = TeleportService.FindBuscaOption(listaBusca, stageLabelAtual);
             if (optBusca == null)
             {
-                ShowStatus("O cenário não funciona o Teleport! Tente em outro cenário!");
+                ShowStatus(StatusMessages.CenarioNaoFunciona);
                 MemoryService.Close(hProc);
                 return;
             }
 
-            ShowStatus("Buscando o cenário na memória...");
+            ShowStatus(StatusMessages.Buscando);
             lblStatus.Refresh();
 
             (bool success, long foundAddr) = await _teleportService.TryInjectAsync(hProc, optTeleport, optBusca);
 
             if (foundAddr == 0)
             {
-                ShowStatus("Coordenadas do cenário não encontradas na memória! Reinicie a fase e tente novamente!");
+                ShowStatus(StatusMessages.CoordenadasNaoEncontradas);
                 MemoryService.Close(hProc);
                 return;
             }
 
             if (!success)
             {
-                ShowStatus("Injeção falhou!");
+                ShowStatus(StatusMessages.InjecaoFalhou);
                 MemoryService.Close(hProc);
                 return;
             }
 
             txtAddress.Text = "0x" + foundAddr.ToString("X");
-            ShowStatus("Feito! Teleport para " + optTeleport.Label + " !");
+            ShowStatus(StatusMessages.Feito(optTeleport.Label));
             MemoryService.Close(hProc);
         }
 
@@ -266,7 +266,7 @@ namespace Tptre4.Forms
         {
             if (listBox.SelectedIndex < 0)
             {
-                ShowStatus("Não é possível cancelar o Teleport já que nenhum cenário foi selecionado!");
+                ShowStatus(StatusMessages.NenhumSelecionadoCancelar);
                 return;
             }
 
@@ -278,7 +278,7 @@ namespace Tptre4.Forms
 
             if (!_teleportService.HasActiveTeleport)
             {
-                ShowStatus("Não é possível cancelar o Teleport já que o cenário não funciona o Teleport!");
+                ShowStatus(StatusMessages.CenarioInvalidoCancelar);
                 return;
             }
 
@@ -286,13 +286,13 @@ namespace Tptre4.Forms
             string processName = Path.GetFileNameWithoutExtension(executableName);
             if (string.IsNullOrWhiteSpace(processName))
             {
-                ShowStatus("Digite o nome do executável do jogo!");
+                ShowStatus(StatusMessages.NomeExecutavel);
                 return;
             }
 
             if (!MemoryService.TryGetGameProcessId(processName, out int pid))
             {
-                ShowStatus(executableName + " não está em execução!");
+                ShowStatus(StatusMessages.NaoEstaExecutando(executableName));
                 return;
             }
 
@@ -303,14 +303,14 @@ namespace Tptre4.Forms
             }
             catch
             {
-                ShowStatus("Endereço inválido!");
+                ShowStatus(StatusMessages.EnderecoInvalido);
                 return;
             }
 
             IntPtr hProc = MemoryService.Open(MemoryService.ProcessVmWrite | MemoryService.ProcessVmOperation | MemoryService.ProcessQueryInformation, false, pid);
             if (hProc == IntPtr.Zero)
             {
-                ShowStatus("Erro ao abrir. Abra a ferramenta no modo administrador!");
+                ShowStatus(StatusMessages.ErroAbrirAdmin);
                 return;
             }
 
@@ -319,11 +319,11 @@ namespace Tptre4.Forms
 
             if (ok)
             {
-                ShowStatus("Teleport cancelado!");
+                ShowStatus(StatusMessages.TeleportCancelado);
             }
             else
             {
-                ShowStatus("Erro ao cancelar! Reinicie a fase e tente novamente!");
+                ShowStatus(StatusMessages.ErroCancelar);
             }
         }
     }
