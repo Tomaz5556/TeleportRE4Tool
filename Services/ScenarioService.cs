@@ -1,3 +1,4 @@
+using System.Reflection;
 using System.Text.Json;
 using Tptre4.Models;
 
@@ -19,8 +20,7 @@ namespace Tptre4.Services
 
         private static List<Option> LoadOptionsFromJson(string fileName)
         {
-            string path = Path.Combine(AppContext.BaseDirectory, "Data", fileName);
-            string json = File.ReadAllText(path);
+            string json = ReadEmbeddedResource(fileName);
             List<JsonOption> items = JsonSerializer.Deserialize<List<JsonOption>>(json, SerializerOptions);
 
             List<Option> list = [with(items?.Count ?? 0)];
@@ -32,6 +32,15 @@ namespace Tptre4.Services
                 }
             }
             return list;
+        }
+
+        private static string ReadEmbeddedResource(string fileName)
+        {
+            var assembly = Assembly.GetExecutingAssembly();
+            string resourceName = $"Tptre4.Data.{fileName}";
+            using Stream stream = assembly.GetManifestResourceStream(resourceName) ?? throw new FileNotFoundException($"Embedded resource not found: {resourceName}");
+            using StreamReader reader = new(stream);
+            return reader.ReadToEnd();
         }
 
         private sealed class JsonOption
