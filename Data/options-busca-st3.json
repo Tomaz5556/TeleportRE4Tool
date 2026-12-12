@@ -1,0 +1,146 @@
+[
+  {
+    "label": "0300",
+    "values": "3D 92 02 C6 08 C0 DA C5 23 43 FF 45 6F A4 1A C0 03 01"
+  },
+  {
+    "label": "0301",
+    "values": "BA 6E BE C5 05 20 4B C6 CE 12 08 46 5A 9B B3 3F 03 00"
+  },
+  {
+    "label": "0303",
+    "values": "50 99 C0 46 F0 49 6A C5 86 AC 39 46 86 21 08 C0 03 01"
+  },
+  {
+    "label": "0304",
+    "values": "DE 16 30 C6 00 00 72 BB CC 27 2A 46 AA C3 48 C0 03 03"
+  },
+  {
+    "label": "0305",
+    "values": "05 72 94 C4 00 00 8E BB C7 A6 76 C5 74 D3 CE 3E 03 04"
+  },
+  {
+    "label": "0306",
+    "values": "85 8E 5D C5 00 00 6E BB A6 C1 01 C6 42 8A 0F BF 03 05"
+  },
+  {
+    "label": "0307",
+    "values": "85 3F 83 45 39 09 7A 45 97 3C B4 46 E8 FF C4 3F 03 06"
+  },
+  {
+    "label": "0308",
+    "values": "E2 77 16 C6 66 09 7A 45 74 60 A5 45 28 AA D0 BD 03 06"
+  },
+  {
+    "label": "0309",
+    "values": "7D 83 7B C4 A8 D6 07 C5 D6 33 60 46 E4 30 D4 BF 03 0E"
+  },
+  {
+    "label": "030A",
+    "values": "D6 53 F6 45 00 1F 00 40 DF C7 61 46 7E 0A FA BF 03 09"
+  },
+  {
+    "label": "030B",
+    "values": "D4 F1 5B C6 B2 44 9C 45 1D D1 D5 C5 28 CC 24 BE 03 06"
+  },
+  {
+    "label": "030C",
+    "values": "6A 94 8F 46 00 00 A9 3B C2 52 D6 45 E0 6C EC BE 03 0B"
+  },
+  {
+    "label": "030D",
+    "values": "FF CC FE 43 00 00 72 BB 55 DE 66 45 E4 02 42 40 03 11"
+  },
+  {
+    "label": "030E",
+    "values": "2B 77 6B C5 00 00 BC 3B 26 AD F2 C5 02 FF 87 BE 03 0C"
+  },
+  {
+    "label": "030F",
+    "values": "DF 01 14 46 00 00 36 BB 29 1E C1 46 48 CD CA BF 03 0D"
+  },
+  {
+    "label": "0310",
+    "values": "9E 51 E7 C5 00 00 36 BB 80 83 85 C6 40 50 C8 3F 03 11"
+  },
+  {
+    "label": "0311",
+    "values": "81 03 22 C6 00 00 BE 3B 30 D6 4D C6 8E 32 D8 BF 03 10"
+  },
+  {
+    "label": "0312",
+    "values": "89 98 31 C5 00 00 64 BB B1 54 CD 46 1E 35 C2 3F 03 0D"
+  },
+  {
+    "label": "0315",
+    "values": "4B 4D 00 C3 00 00 9C BA 20 B7 F3 C5 80 60 10 BE 03 16"
+  },
+  {
+    "label": "0316",
+    "values": "62 C5 3D C6 00 00 BC 3B BD 58 A4 C5 E7 F5 40 40 03 15"
+  },
+  {
+    "label": "0317",
+    "values": "2F 5B 15 47 F4 5F 9F C5 4F 7F B6 46 78 B6 47 C0 03 16"
+  },
+  {
+    "label": "0318",
+    "values": "63 11 EC 46 00 00 C6 3B 3F 30 08 C7 DC 31 DD BF 03 17"
+  },
+  {
+    "label": "031A",
+    "values": "83 07 A0 C7 25 C0 5A 45 E3 A6 87 C6 34 B2 8A 3F 03 1B"
+  },
+  {
+    "label": "031B",
+    "values": "58 5E 46 47 07 38 47 C5 27 44 27 42 1A 47 EB BF 03 1A"
+  },
+  {
+    "label": "031C",
+    "values": "15 AA 13 47 48 98 A1 C5 88 45 63 C7 40 64 FA BC 03 1D"
+  },
+  {
+    "label": "031D",
+    "values": "E9 46 B1 47 0A DD EA 45 4D 8A B8 C5 C0 EE 36 C0 03 1B"
+  },
+  {
+    "label": "0320",
+    "values": "F3 E8 5E C6 00 00 80 BB CC EF 99 C6 70 3F B2 BD 03 1C"
+  },
+  {
+    "label": "0321",
+    "values": "AB FD D3 46 A0 3D CC 45 8C 41 4D C6 B0 A0 81 3F 03 20"
+  },
+  {
+    "label": "0325",
+    "values": "42 4F BD 46 AC DE 55 46 7C 8E 8F C7 3E 92 79 3F 03 21"
+  },
+  {
+    "label": "0326",
+    "values": "CB 34 CF C5 E1 57 A4 45 3C 48 C6 46 44 65 DC BD 03 27"
+  },
+  {
+    "label": "0327",
+    "values": "52 60 D1 C5 0D D9 A3 45 24 38 B7 46 68 C3 3C 40 03 26"
+  },
+  {
+    "label": "0329",
+    "values": "D2 46 76 C6 20 41 40 45 4D F7 62 45 2C 44 BC 3F 03 27"
+  },
+  {
+    "label": "0330",
+    "values": "98 94 1B 46 52 BD 76 C5 69 4F 54 46 FB 70 48 40 03 29"
+  },
+  {
+    "label": "0331",
+    "values": "A7 27 39 C6 9C EA F1 44 71 5C 93 C5 B0 C0 14 40 03 30"
+  },
+  {
+    "label": "0333",
+    "values": "D9 EB 24 C9 2E 13 CD C6 67 83 0E C9 3F 80 00 00 00 00"
+  },
+  {
+    "label": "0334",
+    "values": "5E 56 FA 45 00 00 4A BB 2E D0 8D C5 69 2F E1 BE 03 15"
+  }
+]
