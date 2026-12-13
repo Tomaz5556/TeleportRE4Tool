@@ -1,6 +1,6 @@
 [
   { 
-    "label": "===== VILA =====",
+    "label": "VILA MODO HISTÓRIA",
     "values": null
   },
   {
@@ -260,7 +260,7 @@
     "values": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 20"
   },
   { 
-    "label": "===== CASTELO =====",
+    "label": "CASTELO MODO HISTÓRIA",
     "values": null
   },
   {
@@ -652,7 +652,7 @@
     "values": "8F 97 35 C2 00 00 AC BB DD 0C 44 43 78 2F 45 40 02 2C"
   },
   { 
-    "label": "===== ILHA =====",
+    "label": "ILHA MODO HISTÓRIA",
     "values": null
   },
   {
@@ -956,7 +956,7 @@
     "values": "92 F8 B1 46 9C 4A 1E C7 57 27 C6 C6 2B 09 C8 3F 03 34"
   },
   { 
-    "label": "===== THE MERCENARIES =====",
+    "label": "THE MERCENARIES",
     "values": null
   },
   {
@@ -976,7 +976,7 @@
     "values": "00 00 20 C4 00 00 00 00 00 48 78 C6 00 00 48 40 04 04"
   },
   { 
-    "label": "===== ASSIGNMENT ADA =====",
+    "label": "ASSIGNMENT ADA",
     "values": null
   },
   {
@@ -1056,7 +1056,7 @@
     "values": "23 74 70 C3 E9 28 78 C5 06 51 D4 46 49 A7 B8 3F 04 0E"
   },
   { 
-    "label": "===== SEPARATE WAYS =====",
+    "label": "SEPARATE WAYS",
     "values": null
   },
   {

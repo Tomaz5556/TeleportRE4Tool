@@ -42,13 +42,20 @@ namespace Tptre4.Forms
                 }
 
                 e.DrawBackground();
+                string label = listBox.Items[e.Index].ToString();
+                bool isBold = !label.Contains(">>", StringComparison.Ordinal);
+                using Font itemFont = new(e.Font, isBold ? e.Font.Style | FontStyle.Bold : e.Font.Style & ~FontStyle.Bold);
                 TextRenderer.DrawText(
                     e.Graphics,
-                    listBox.Items[e.Index].ToString(),
-                    e.Font,
+                    label,
+                    itemFont,
                     e.Bounds,
                     e.ForeColor,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                e.Graphics.DrawLine(Pens.Black, e.Bounds.Left, e.Bounds.Top, e.Bounds.Right - 1, e.Bounds.Top);
+                e.Graphics.DrawLine(Pens.Black, e.Bounds.Left, e.Bounds.Bottom - 1, e.Bounds.Right - 1, e.Bounds.Bottom - 1);
+                e.Graphics.DrawLine(Pens.Black, e.Bounds.Left, e.Bounds.Top, e.Bounds.Left, e.Bounds.Bottom - 1);
+                e.Graphics.DrawLine(Pens.Black, e.Bounds.Right - 1, e.Bounds.Top, e.Bounds.Right - 1, e.Bounds.Bottom - 1);
                 e.DrawFocusRectangle();
             };
             foreach (var o in ScenarioService.OptionsTeleport)
