@@ -243,7 +243,7 @@ namespace Tptre4.Forms
             // Identificar o numero da fase atual para injetar no AEV do cenario
             byte[] stageBuf = new byte[4];
             MemoryService.Read(hProc, new IntPtr(MemoryService.StageNumberAddress), stageBuf, 4, out _);
-            uint stageNum = BitConverter.ToUInt32(stageBuf, 0);
+            uint stageNum = BitConverter.ToUInt32(stageBuf, 0) & 0xFFFF;
             string stageLabelAtual = stageNum.ToString("X4");
 
             // Verificar se a fase mudou em relacao a ultima leitura
